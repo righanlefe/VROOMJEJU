@@ -208,10 +208,23 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{margin-top:10px;color:var(--muted);font-size:15px}
 
 /* 마무리 */
-.cta{background:var(--green);color:#fff;padding:72px 20px;text-align:center}
-.cta h2{color:#fff}
-.cta p{margin-top:12px;color:#dce8df}
-.cta-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.cta{background:var(--green);padding:72px 0}
+.ticket{position:relative;display:grid;grid-template-columns:1.25fr .75fr;background:var(--paper);border-radius:12px;max-width:1000px;margin:0 auto;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.ticket::before,.ticket::after{content:'';position:absolute;left:calc(62.5% - 14px);width:28px;height:28px;border-radius:50%;background:var(--green)}
+.ticket::before{top:-14px}
+.ticket::after{bottom:-14px}
+.t-main{padding:40px 44px}
+.t-kicker{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--green)}
+.t-main h2{margin-top:10px;font-size:clamp(28px,3.6vw,40px)}
+.t-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:28px 0 0;padding-top:22px;border-top:1px solid #e8e4d8}
+.t-fields div{min-width:0}
+.t-fields dt{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.t-fields dd{margin:2px 0 0;font-size:16px;font-weight:700;color:var(--ink)}
+.t-stub{padding:40px 34px;border-left:2px dashed #d6d1c1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.t-how{font-size:14px;font-weight:700;color:var(--ink)}
+.bubble{position:relative;align-self:flex-start;background:#fff4a3;color:#191600;border-radius:14px 14px 14px 4px;padding:12px 16px;font-size:15px;line-height:1.55;max-width:100%}
+.t-stub .btn{width:100%}
+.t-time{font-size:13px;color:var(--muted);text-align:center}
 
 /* 푸터 */
 footer{padding:36px 0 44px;color:var(--muted);font-size:13px;line-height:1.8}
@@ -239,15 +252,18 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 
 /* 도착 첫날 */
 .arrive-sec{padding-top:0}
-.arrive{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:var(--cream);border-radius:10px;padding:34px 36px}
-.arrive h2{font-size:clamp(24px,3vw,32px)}
-.arrive p{margin-top:12px;color:var(--muted)}
-.arrive .leave{margin-top:16px;font-size:15px;color:var(--ink)}
-.arrive-steps{list-style:none;margin:0;padding:0;border-left:2px solid #cbd9cb}
-.arrive-steps li{position:relative;padding:8px 0 8px 22px;font-size:15px}
-.arrive-steps li::before{content:'';position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--cream)}
-.arrive-steps time{display:block;font-size:13px;font-weight:700;color:var(--green)}
-.arrive-steps .soft{color:var(--muted)}
+.arrive{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;padding-top:64px;border-top:1px solid var(--line)}
+.arrive-head p{margin-top:16px;color:var(--muted)}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.day{border-top:2px solid var(--green);padding-top:18px}
+.day h3{font-size:20px}
+.day .when{font-size:14px;color:var(--muted);margin-top:2px}
+.day ol{list-style:none;margin:16px 0 0;padding:0}
+.day li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.day li:last-child{border-bottom:0}
+.day time{font-size:14px;font-weight:700;color:var(--green);white-space:nowrap}
+.day .bag{color:var(--green);font-weight:700}
+.day-note{margin-top:10px;font-size:13px;color:var(--muted)}
 
 /* 할인 */
 .eb-hint{margin:14px 0 0;font-size:14px;color:var(--muted)}
@@ -346,7 +362,15 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   .why,.faq-wrap{gap:30px}
   .reasons{grid-template-columns:1fr;gap:22px}
   .receipts{grid-template-columns:1fr;gap:28px}
-  .arrive{grid-template-columns:1fr;gap:22px;padding:24px 20px}
+  .arrive{grid-template-columns:1fr;gap:26px;padding-top:44px}
+  .days{grid-template-columns:1fr;gap:26px}
+  .ticket{grid-template-columns:1fr}
+  .ticket::before,.ticket::after{display:none}
+  .t-main{padding:28px 22px}
+  .t-fields{grid-template-columns:1fr 1fr;gap:14px 16px}
+  .t-fields dd{font-size:15px}
+  .t-stub{padding:24px 22px 28px;border-left:0;border-top:2px dashed #d6d1c1}
+  .cta{padding:48px 0}
   .deals{grid-template-columns:1fr}
   .deal + .deal{border-left:0;border-top:1px dashed #cfcab9}
   .deal{padding:20px}
@@ -558,21 +582,35 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     </div>
   </section>
 
-  <section class="arrive-sec" aria-label="도착하는 날과 떠나는 날">
-    <div class="wrap">
-      <div class="arrive">
-        <div>
-          <p class="label">도착하는 날 · 떠나는 날</p>
-          <h2>오전 비행기로 왔다면,<br>캐리어 들고 바로 타세요.</h2>
-          <p>체크인 시간까지 캐리어 끌고 카페를 전전할 필요 없어요. 짐은 버스 짐칸에 실어 두고, 제주에 내린 첫날부터 바로 여행을 시작하세요.</p>
-          <p class="leave">떠나는 날도 마찬가지예요. 저녁 비행기라면 짐 맡길 곳 찾지 말고 마지막 하루를 꽉 채워 보세요. 코스별 도착 시간은 예약할 때 꼭 확인해 주세요.</p>
-        </div>
-        <ol class="arrive-steps">
-          <li><time>오전 8시 전후</time>제주공항 도착</li>
-          <li><time>택시로 약 15분</time><span class="soft">제주공항 → 제주종합경기장</span></li>
-          <li><time>09:00</time>시계탑 앞에서 탑승, 캐리어는 짐칸에</li>
-          <li><time>하루 종일</time>가벼운 몸으로 제주 여행</li>
-        </ol>
+  <section class="arrive-sec" id="arrive" aria-labelledby="arriveTitle">
+    <div class="wrap arrive">
+      <div class="arrive-head">
+        <p class="label">도착하는 날 · 떠나는 날</p>
+        <h2 id="arriveTitle">캐리어가 있어도<br>여행은 바로 시작돼요.</h2>
+        <p>짐은 버스 짐칸에 실어 두세요. 숙소 체크인 전이든 비행기 타기 전이든, 애매하게 버려지던 하루를 통째로 여행에 쓸 수 있어요.</p>
+      </div>
+      <div class="days">
+        <article class="day">
+          <h3>도착하는 날</h3>
+          <p class="when">오전 비행기로 내렸다면</p>
+          <ol>
+            <li><time>08:00</time><span>제주공항 도착</span></li>
+            <li><time>+15분</time><span>택시로 제주종합경기장까지</span></li>
+            <li><time>09:00</time><span>시계탑 앞 탑승 · <span class="bag">캐리어는 짐칸에</span></span></li>
+            <li><time>오후</time><span>투어 마치고 가볍게 숙소 체크인</span></li>
+          </ol>
+        </article>
+        <article class="day">
+          <h3>떠나는 날</h3>
+          <p class="when">저녁 비행기로 돌아간다면</p>
+          <ol>
+            <li><time>아침</time><span>체크아웃하고 출발지로</span></li>
+            <li><time>09:00</time><span>탑승 · <span class="bag">캐리어는 짐칸에</span></span></li>
+            <li><time>낮</time><span>마지막 하루도 제주 여행</span></li>
+            <li><time>투어 후</time><span>제주시 도착, 공항까지 택시로 약 15분</span></li>
+          </ol>
+          <p class="day-note">코스마다 도착 시간이 달라요. 예약할 때 비행기 시간을 함께 알려 주세요.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -735,13 +773,28 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     </div>
   </section>
 
-  <div class="cta">
-    <h2>이번 제주 여행,<br>운전은 저희가 할게요.</h2>
-    <p>예약은 카카오톡으로 받아요. 날짜와 인원만 보내 주시면 바로 안내해 드릴게요.</p>
-    <div class="cta-actions">
-      <a class="btn kakao" href="https://pf.kakao.com/_YOUR_CHANNEL" data-link="kakao" target="_blank" rel="noopener">카카오톡으로 예약하기</a>
+  <section class="cta" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="ticket">
+        <div class="t-main">
+          <p class="t-kicker">VROOM JEJU · 탑승 예약</p>
+          <h2 id="ctaTitle">버스 자리,<br>하나 맡아 둘까요?</h2>
+          <dl class="t-fields">
+            <div><dt>출발</dt><dd>제주시 · 서귀포시</dd></div>
+            <div><dt>인원</dt><dd>1명이어도 출발</dd></div>
+            <div><dt>요금</dt><dd>1인 36,000원부터</dd></div>
+            <div><dt>할인</dt><dd>얼리버드·재방문 10%</dd></div>
+          </dl>
+        </div>
+        <div class="t-stub">
+          <p class="t-how">카카오톡으로 이렇게만 보내 주세요</p>
+          <div class="bubble">4월 12일, 2명<br>동부 벚꽃 코스 예약할게요!</div>
+          <a class="btn kakao" href="https://pf.kakao.com/_YOUR_CHANNEL" data-link="kakao" target="_blank" rel="noopener">카카오톡으로 예약하기</a>
+          <p class="t-time">매일 오전 9시 – 오후 6시에 답장드려요</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer>
