@@ -96,7 +96,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .hero-actions .textlink{color:#fff}
 
 /* 코스 찾기 */
-.finder{position:relative;margin-top:-50px;background:#fff;box-shadow:0 12px 40px #182d1f17;border:1px solid var(--line);padding:22px 24px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end;border-radius:10px}
+.finder{position:relative;margin-top:-50px;background:#fff;box-shadow:0 12px 40px #182d1f17;border:1px solid var(--line);padding:22px 24px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;border-radius:10px}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
 .field input,.field select{width:100%;min-width:0;height:46px;border:1px solid var(--line);background:#fafbf8;border-radius:5px;padding:0 12px}
 .finder .btn{height:46px}
@@ -264,6 +264,11 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 .deals-note{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 26px;font-size:13px;color:var(--muted)}
 .r-eb{margin-top:6px;text-align:right;font-size:13px;color:var(--muted)}
 .r-eb b{color:var(--green)}
+.r-save{margin-top:10px;text-align:center;font-size:14px;font-weight:700;color:#fff;background:var(--green);border-radius:4px;padding:6px 8px}
+.r-save:empty{display:none}
+.cmp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.cmp-controls label{font-size:14px;font-weight:700}
+.cmp-controls select{height:40px;border:1px solid var(--line);background:#fafbf8;border-radius:5px;padding:0 10px;font-size:15px;max-width:100%;min-width:0}
 
 /* 지금제주 */
 .spots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
@@ -396,25 +401,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <option value="서귀포시">서귀포시</option>
         </select>
       </div>
-      <div class="field">
-        <label for="who">누구와 가세요?</label>
-        <select id="who">
-          <option value="all">상관없어요</option>
-          <option value="solo">혼자</option>
-          <option value="friends">친구·연인</option>
-          <option value="family">가족·부모님</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="style">이런 하루가 좋아요</label>
-        <select id="style">
-          <option value="all">다 좋아요</option>
-          <option value="사진·인생샷">사진 많이 남기는 하루</option>
-          <option value="바다·힐링">바다 보며 쉬는 하루</option>
-          <option value="오름·자연">걷고 숨 쉬는 하루</option>
-        </select>
-      </div>
-      <button class="btn" type="submit">맞는 코스 보기</button>
+      <button class="btn" type="submit">코스 찾기</button>
     </form>
     <p class="eb-hint" id="ebHint"></p>
     <ul class="facts">
@@ -513,10 +500,14 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <div class="compare-copy">
         <p class="label">렌터카와 비교</p>
         <h2>렌터카 빌릴 돈이면,<br>하루가 통째로 편해져요.</h2>
-        <p>4월에 중형 승용차를 빌려 동부 코스와 같은 길을 하루 돈다고 치고, 1명이 내는 돈을 계산해 봤어요. 혼자 여행이라면 차이가 훨씬 커집니다.</p>
+        <p>중형 승용차를 빌려 부릉제주 코스와 똑같은 길을 하루 돈다고 치고, 1명이 내는 돈을 계산해 봤어요. 위에서 계절이나 여행 날짜를 바꾸면 그 계절 코스와 입장료로 다시 계산돼요.</p>
         <p class="after">숫자에 안 들어간 것도 있어요. 운전하느라 못 보는 바다, 주차 자리 찾느라 버리는 20분, 다음 장소 검색하던 시간 같은 것들이요.</p>
       </div>
       <div class="receipts-wrap">
+      <div class="cmp-controls">
+        <label for="cmpCourse">비교할 코스</label>
+        <select id="cmpCourse"></select>
+      </div>
       <div class="split" role="group" aria-label="렌터카 인원">
         <button type="button" data-split="2" aria-pressed="true">둘이 나눠 낼 때</button>
         <button type="button" data-split="1" aria-pressed="false">혼자 빌릴 때</button>
@@ -525,40 +516,35 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <div class="receipt">
           <h3>렌터카로 하루</h3>
           <p class="sub" id="rentSub">2명이 빌려서 나눠 낼 때 · 1인 기준</p>
-          <ul id="rentList">
-            <li><span>중형차 대여 (1일)</span><i></i><b>40,000원</b></li>
-            <li><span>완전자차 보험</span><i></i><b>13,000원</b></li>
-            <li><span>기름값 (약 130km)</span><i></i><b>11,000원</b></li>
-            <li><span>주차비</span><i></i><b>1,000원</b></li>
-            <li><span>유채꽃밭 입장료</span><i></i><b>1,000원</b></li>
-          </ul>
+          <ul id="rentList"></ul>
           <ul>
             <li><span>운전 · 길 찾기</span><i></i><b>직접</b></li>
             <li><span>관광지 해설 · 사진</span><i></i><b>없음</b></li>
           </ul>
-          <div class="total"><span>합계</span><b id="rentTotal">약 66,000원</b></div>
+          <div class="total"><span>합계</span><b id="rentTotal"></b></div>
         </div>
         <div class="receipt ours">
           <h3>부릉제주로 하루</h3>
-          <p class="sub">동부 벚꽃 &amp; 유채꽃 코스 · 1인</p>
+          <p class="sub" id="oursSub"></p>
           <div class="stamp" aria-hidden="true">입장료<br>포함</div>
           <ul>
             <li><span>버스 · 기사님</span><i></i><b>포함</b></li>
             <li><span>기름값 · 주차비</span><i></i><b>포함</b></li>
-            <li><span>관광지 입장료</span><i></i><b>포함</b></li>
+            <li><span id="oursAdm">관광지 입장료</span><i></i><b>포함</b></li>
             <li><span>코스 짜기</span><i></i><b>포함</b></li>
             <li><span>운전 · 길 찾기</span><i></i><b>기사님</b></li>
             <li><span>관광지 해설 · 사진</span><i></i><b>기사님</b></li>
           </ul>
-          <div class="total"><span>합계</span><b>39,000원</b></div>
-          <p class="r-eb">한 달 전에 예약하면 <b>35,100원</b></p>
+          <div class="total"><span>합계</span><b id="oursTotal"></b></div>
+          <p class="r-eb" id="oursEb"></p>
+          <p class="r-save" id="oursSave"></p>
           <p class="r-foot">식사 · 음료 · 개인 경비는 별도</p>
         </div>
       </div>
       </div>
     </div>
     <div class="wrap">
-      <p class="compare-foot">대략적인 계산이에요. 4월 중형 승용차(쏘나타·K5급) 1일 대여 약 8만 원, 완전자차 보험 약 2만 5천 원, 기름값은 동부 일주 약 130km를 리터당 10.5km·1,700원으로 잡았어요. 렌터카 요금은 날짜와 업체에 따라 2배 넘게 차이 날 수 있고, 유채꽃밭 입장료는 농장마다 1,000~3,000원으로 달라요.</p>
+      <p class="compare-foot" id="cmpFoot"></p>
     </div>
   </section>
 
@@ -786,7 +772,8 @@ const LINKS = {
    코스 데이터 — 코스를 추가·수정할 때는 여기만 고치면 됩니다.
    - season : spring(봄) / summer(여름) / autumn(가을) / winter(겨울)
    - start  : 제주시 / 서귀포시
-   - who    : solo(혼자) / friends(친구·연인) / family(가족·부모님)
+   - km     : 렌터카로 같은 길을 돌 때 대략적인 주행 거리 (렌터카 비교에 사용)
+   - admission : 렌터카 여행자가 따로 내야 하는 성인 입장료 [이름, 금액] (부릉제주는 포함)
    - tag    : 사진·인생샷 / 바다·힐링 / 오름·자연
    - stops  : ['09:00', '장소'] 처럼 시간과 장소를 짝지어 쓰세요. 시간을 모르면 ''
    ================================================================ */
@@ -794,10 +781,10 @@ const COURSES = [
   {
     season: 'spring',
     title: '동부 벚꽃 & 유채꽃 스팟 투어',
+    km: 130, admission: [['성산 유채꽃밭', 1000]],
     area: '제주 동부',
     tag: '사진·인생샷',
     start: '제주시',
-    who: ['solo', 'friends', 'family'],
     price: 39000,
     time: '약 8시간',
     image: 'images/course-east-spring.webp',
@@ -814,10 +801,10 @@ const COURSES = [
   {
     season: 'spring',
     title: '서쪽 힐링 바다 투어',
+    km: 90, admission: [],
     area: '제주 서부',
     tag: '바다·힐링',
     start: '제주시',
-    who: ['solo', 'friends'],
     price: 42000,
     time: '약 8시간',
     image: 'images/season-summer.webp',
@@ -827,10 +814,10 @@ const COURSES = [
   {
     season: 'spring',
     title: '오름 & 카페 힐링 투어',
+    km: 70, admission: [],
     area: '제주 중산간',
     tag: '오름·자연',
     start: '제주시',
-    who: ['solo', 'friends', 'family'],
     price: 36000,
     time: '약 7시간',
     image: 'images/course-oreum.webp',
@@ -845,8 +832,8 @@ const COURSES = [
   {
     season: 'summer', sample: true,
     title: '동부 수국 & 에메랄드 바다 투어',
+    km: 110, admission: [],
     area: '제주 동부', tag: '사진·인생샷', start: '제주시',
-    who: ['solo', 'friends', 'family'],
     price: 39000, time: '약 8시간',
     image: 'images/season-summer.webp',
     desc: '6월 종달리 수국길에서 시작해 세화, 김녕, 함덕까지. 수국과 바다색이 가장 진한 계절의 동쪽 하루.',
@@ -862,8 +849,8 @@ const COURSES = [
   {
     season: 'summer', sample: true,
     title: '남쪽 계곡 & 폭포 피서 투어',
+    km: 45, admission: [['정방폭포', 2000]],
     area: '서귀포', tag: '오름·자연', start: '서귀포시',
-    who: ['friends', 'family'],
     price: 42000, time: '약 7시간',
     image: 'images/course-oreum.webp',
     desc: '한여름에도 서늘한 돈내코 계곡과 쇠소깍, 바다로 바로 떨어지는 정방폭포까지. 서귀포 출발 피서 코스.',
@@ -880,8 +867,8 @@ const COURSES = [
   {
     season: 'summer', sample: true,
     title: '서쪽 바다 & 노을 오후 투어',
+    km: 105, admission: [],
     area: '제주 서부', tag: '바다·힐링', start: '제주시',
-    who: ['solo', 'friends'],
     price: 39000, time: '약 7시간 (오후 출발)',
     image: 'images/season-summer.webp',
     desc: '더운 낮을 피해 오후 1시에 출발해요. 한담 해안길과 협재를 지나 신창 풍차해안에서 여름 노을로 마무리.',
@@ -899,8 +886,8 @@ const COURSES = [
   {
     season: 'autumn', sample: true,
     title: '서쪽 억새 오름 투어',
+    km: 95, admission: [],
     area: '제주 서부', tag: '오름·자연', start: '제주시',
-    who: ['solo', 'friends', 'family'],
     price: 39000, time: '약 7시간',
     image: 'images/season-autumn.webp',
     desc: '은빛 억새가 능선을 덮는 새별오름에 오르고, 이시돌목장과 녹차밭을 지나는 가을 서쪽 코스.',
@@ -916,8 +903,8 @@ const COURSES = [
   {
     season: 'autumn', sample: true,
     title: '동부 억새 & 바다 사진 투어',
+    km: 135, admission: [['산굼부리', 6000]],
     area: '제주 동부', tag: '사진·인생샷', start: '제주시',
-    who: ['solo', 'friends'],
     price: 42000, time: '약 8시간',
     image: 'images/course-oreum.webp',
     desc: '산굼부리 분화구의 억새, 따라비오름의 부드러운 능선, 섭지코지 바다까지 사진이 끊이지 않는 하루.',
@@ -934,8 +921,8 @@ const COURSES = [
   {
     season: 'autumn', sample: true,
     title: '감귤 따기 & 남쪽 바다 투어',
+    km: 35, admission: [['감귤 따기 체험', 10000], ['천지연폭포', 2000]],
     area: '서귀포', tag: '바다·힐링', start: '서귀포시',
-    who: ['family', 'friends'],
     price: 36000, time: '약 6시간',
     image: 'images/season-winter.webp',
     desc: '직접 딴 귤을 한 봉지 들고, 천지연폭포와 새연교를 천천히 걷는 서귀포 가족 코스. 감귤 체험비 포함.',
@@ -953,8 +940,8 @@ const COURSES = [
   {
     season: 'winter', sample: true,
     title: '동백 & 감귤 겨울 투어',
+    km: 110, admission: [['카멜리아힐', 10000], ['감귤 따기 체험', 10000]],
     area: '제주 서남부', tag: '사진·인생샷', start: '제주시',
-    who: ['solo', 'friends', 'family'],
     price: 42000, time: '약 8시간',
     image: 'images/season-winter.webp',
     desc: '붉은 동백이 가득한 카멜리아힐과 귤 따기 체험, 따뜻한 녹차 한 잔까지. 겨울 제주에서 가장 색이 고운 코스.',
@@ -970,8 +957,8 @@ const COURSES = [
   {
     season: 'winter', sample: true,
     title: '1100고지 설경 & 중문 투어',
+    km: 105, admission: [['대포 주상절리', 2000], ['천제연폭포', 2500]],
     area: '한라산 · 중문', tag: '오름·자연', start: '제주시',
-    who: ['friends', 'family'],
     price: 45000, time: '약 8시간',
     image: 'images/course-oreum.webp',
     desc: '눈 덮인 1100고지 습지를 걷고, 중문 주상절리와 바다로 내려오는 겨울 한정 코스. 폭설로 도로가 통제되면 코스가 바뀔 수 있어요.',
@@ -987,8 +974,8 @@ const COURSES = [
   {
     season: 'winter', sample: true,
     title: '겨울 바다 & 숲길 쉬어가기',
+    km: 95, admission: [['비자림', 3000]],
     area: '제주 동북부', tag: '바다·힐링', start: '제주시',
-    who: ['solo', 'friends', 'family'],
     price: 36000, time: '약 7시간',
     image: 'images/season-summer.webp',
     desc: '겨울 함덕의 맑은 바다, 월정리 창가 카페, 바람이 잦아드는 비자림 숲길. 춥지 않게 쉬엄쉬엄 걷는 하루.',
@@ -1005,7 +992,6 @@ const COURSES = [
 ];
 
 const SEASON_NAME = { spring: '봄', summer: '여름', autumn: '가을', winter: '겨울' };
-const WHO_NAME = { solo: '혼자', friends: '친구·연인', family: '가족·부모님' };
 
 const $ = id => document.getElementById(id);
 const money = n => n.toLocaleString('ko-KR') + '원';
@@ -1028,7 +1014,7 @@ const defaultSeason = () => {
   return hasCourses(now) ? now : (COURSES[0] ? COURSES[0].season : 'spring');
 };
 
-const state = { season: defaultSeason(), tag: 'all', start: 'all', who: 'all', date: '', open: null };
+const state = { season: defaultSeason(), tag: 'all', start: 'all', date: '', open: null, cmp: null, people: 2 };
 
 /* ================================================================
    얼리버드 할인 — 여행 날짜가 오늘로부터 한 달 이상 남으면 10% 할인
@@ -1070,8 +1056,7 @@ function render(){
     .map((c, i) => ({ ...c, i }))
     .filter(c => c.season === state.season)
     .filter(c => state.tag === 'all' || c.tag === state.tag)
-    .filter(c => state.start === 'all' || c.start === state.start)
-    .filter(c => state.who === 'all' || c.who.includes(state.who));
+    .filter(c => state.start === 'all' || c.start === state.start);
 
   const name = SEASON_NAME[state.season];
   $('seasonLabel').textContent = `${name} 코스`;
@@ -1110,7 +1095,6 @@ function render(){
 
   const total = COURSES.filter(c => c.season === state.season).length;
   const parts = [];
-  if (state.who !== 'all') parts.push(WHO_NAME[state.who]);
   if (state.start !== 'all') parts.push(`${state.start} 출발`);
   if (state.tag !== 'all') parts.push(state.tag);
   $('resultnote').textContent = total
@@ -1119,6 +1103,7 @@ function render(){
 
   document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === state.tag));
   document.querySelectorAll('[data-season]').forEach(b => b.setAttribute('aria-pressed', b.dataset.season === state.season));
+  renderCompare();
 }
 
 function openTour(i){
@@ -1178,14 +1163,11 @@ document.querySelectorAll('[data-season]').forEach(b => b.addEventListener('clic
 }));
 document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
   state.tag = b.dataset.filter;
-  $('style').value = state.tag;
   render();
 }));
 $('finder').addEventListener('submit', e => {
   e.preventDefault();
-  state.tag = $('style').value;
   state.start = $('start').value;
-  state.who = $('who').value;
   state.date = $('date').value;
   if (state.date) state.season = seasonOf(Number(state.date.slice(5, 7)));
   renderHint();
@@ -1193,33 +1175,65 @@ $('finder').addEventListener('submit', e => {
   $('tours').scrollIntoView();
 });
 $('reset').addEventListener('click', () => {
-  Object.assign(state, { season: defaultSeason(), tag: 'all', start: 'all', who: 'all', date: '' });
+  Object.assign(state, { season: defaultSeason(), tag: 'all', start: 'all', date: '' });
   $('finder').reset();
   renderHint();
   render();
 });
 
 /* ================================================================
-   렌터카 비교 계산 — 금액(1대 기준)을 바꾸면 영수증이 자동으로 다시 계산돼요.
-   shared: true 는 함께 탄 사람끼리 나눠 내는 항목, false 는 1인당 드는 항목
+   렌터카 비교 계산 — 아래 숫자를 바꾸면 영수증이 자동으로 다시 계산돼요.
+   - CAR_BY_SEASON : 계절별 중형 승용차 1일 대여료 (대략)
+   - 입장료와 주행 거리는 각 코스의 admission / km 값을 사용해요.
    ================================================================ */
-const RENTAL = [
-  { name: '중형차 대여 (1일)', cost: 80000, shared: true },
-  { name: '완전자차 보험', cost: 25000, shared: true },
-  { name: '기름값 (약 130km)', cost: 21000, shared: true },
-  { name: '주차비', cost: 2000, shared: true },
-  { name: '유채꽃밭 입장료', cost: 1000, shared: false }
-];
-const roundK = n => Math.round(n / 1000) * 1000;
-function renderRental(people){
-  const rows = RENTAL.map(r => ({ name: r.name, won: roundK(r.shared ? r.cost / people : r.cost) }));
-  const total = rows.reduce((a, r) => a + r.won, 0);
-  $('rentList').innerHTML = rows.map(r => `<li><span>${r.name}</span><i></i><b>${money(r.won)}</b></li>`).join('');
+const CAR_BY_SEASON = { spring: 80000, summer: 100000, autumn: 70000, winter: 60000 };
+const INSURANCE = 25000;   // 완전자차 보험 1일
+const KM_PER_L = 10.5;     // 중형차 연비 (km/L)
+const FUEL_PRICE = 1700;   // 휘발유 1L
+const PARKING = 5000;      // 관광지·식당 주차비 하루 합계
+const roundK = n => Math.round(n / 500) * 500;   // 500원 단위로 반올림
+
+function renderCompare(){
+  const list = COURSES.map((c, i) => ({ ...c, i })).filter(c => c.season === state.season);
+  if (list.length && !list.some(c => c.i === state.cmp)) state.cmp = list[0].i;
+  if (state.cmp == null) state.cmp = 0;
+  const pool = list.length ? list : [{ ...COURSES[state.cmp], i: state.cmp }];
+  $('cmpCourse').innerHTML = pool.map(c => `<option value="${c.i}"${c.i === state.cmp ? ' selected' : ''}>${SEASON_NAME[c.season]} · ${c.title}</option>`).join('');
+
+  const c = COURSES[state.cmp];
+  const n = state.people;
+  const car = CAR_BY_SEASON[c.season];
+  const fuel = Math.round(c.km / KM_PER_L * FUEL_PRICE);
+  const rows = [
+    ['중형차 대여 (1일)', roundK(car / n)],
+    ['완전자차 보험', roundK(INSURANCE / n)],
+    [`기름값 (약 ${c.km}km)`, roundK(fuel / n)],
+    ['주차비 (관광지·식당)', roundK(PARKING / n)]
+  ];
+  const adm = c.admission || [];
+  const feeName = name => name.includes('체험') ? `${name}비` : `${name} 입장료`;
+  adm.forEach(([name, won]) => rows.push([feeName(name), won]));
+  const total = rows.reduce((a, r) => a + r[1], 0);
+  $('rentList').innerHTML = rows.map(([name, won]) => `<li><span>${name}</span><i></i><b>${money(won)}</b></li>`).join('')
+    + (adm.length ? '' : '<li><span>입장료</span><i></i><b>무료 명소</b></li>');
   $('rentTotal').textContent = `약 ${money(total)}`;
-  $('rentSub').textContent = people > 1 ? '2명이 빌려서 나눠 낼 때 · 1인 기준' : '혼자 빌려서 다 낼 때';
-  document.querySelectorAll('[data-split]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.split) === people));
+  $('rentSub').textContent = `${SEASON_NAME[c.season]} · ` + (n > 1 ? '2명이 빌려서 나눠 낼 때 · 1인 기준' : '혼자 빌려서 다 낼 때');
+
+  const eb = isEarly(state.date);
+  const ours = eb ? ebPrice(c.price) : c.price;
+  $('oursSub').textContent = `${c.title} · 1인`;
+  $('oursAdm').textContent = adm.length ? adm.map(a => feeName(a[0])).join(' · ') : '관광지 입장료';
+  $('oursTotal').innerHTML = eb ? `<s style="font-size:14px;font-weight:500;color:var(--muted);margin-right:6px">${money(c.price)}</s>${money(ours)}` : money(c.price);
+  $('oursEb').innerHTML = eb ? '<b>얼리버드 10% 할인</b> 적용' : `한 달 전에 예약하면 <b>${money(ebPrice(c.price))}</b>`;
+  const save = total - ours;
+  $('oursSave').textContent = save > 0 ? `렌터카보다 약 ${money(roundK(save))} 아껴요` : '';
+
+  $('cmpFoot').textContent = `대략적인 계산이에요. ${SEASON_NAME[c.season]} 중형 승용차(쏘나타·K5급) 1일 대여 약 ${car / 10000}만 원, 완전자차 보험 약 2만 5천 원, 기름값은 코스 거리 약 ${c.km}km를 리터당 ${KM_PER_L}km·${FUEL_PRICE.toLocaleString('ko-KR')}원으로, 주차비는 관광지와 식당을 오가며 하루 약 5천 원으로 잡았어요. 입장료는 성인 기준이고, 렌터카 요금은 날짜와 업체에 따라 2배 넘게 차이 날 수 있어요.`
+    + (adm.some(a => a[0].includes('체험')) ? ' 감귤 체험비는 농장마다 달라요.' : '');
+  document.querySelectorAll('[data-split]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.split) === n));
 }
-document.querySelectorAll('[data-split]').forEach(b => b.addEventListener('click', () => renderRental(Number(b.dataset.split))));
+$('cmpCourse').addEventListener('change', e => { state.cmp = Number(e.target.value); renderCompare(); });
+document.querySelectorAll('[data-split]').forEach(b => b.addEventListener('click', () => { state.people = Number(b.dataset.split); renderCompare(); }));
 
 /* ================================================================
    지금제주 방문 기록 — 지금제주 홈페이지 글이 생기면 link 에 글 주소를 넣으세요.
@@ -1289,7 +1303,6 @@ $('reviewTrack').innerHTML = REVIEWS.map(r => reviewCard(r, false)).join('') + R
 
 renderHint();
 render();
-renderRental(2);
 </script>
 </body>
 </html>
