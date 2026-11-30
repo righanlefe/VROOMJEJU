@@ -93,10 +93,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .hero-actions .textlink{color:#fff}
 
 /* 코스 찾기 */
-.finder{position:relative;margin-top:-50px;background:#fff;box-shadow:0 12px 40px #182d1f17;border:1px solid var(--line);padding:22px 24px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;border-radius:10px}
+.finder{position:relative;z-index:20;margin-top:-50px;background:#fff;box-shadow:0 12px 40px #182d1f17;border:1px solid var(--line);padding:22px 24px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;border-radius:10px}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
 .field input,.field select{width:100%;min-width:0;height:46px;border:1px solid var(--line);background:#fafbf8;border-radius:5px;padding:0 12px}
 .finder .btn{height:46px}
+/* 날짜 선택 버튼 + 달력 팝업 */
+.date-field{position:relative}
+.date-btn{width:100%;height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);background:#fafbf8;border-radius:5px;padding:0 12px;text-align:left;font-size:15px}
+.date-btn:hover{border-color:#b9c4b6}
+.date-btn .ph{color:var(--muted)}
+.date-btn svg{width:18px;height:18px;color:var(--green);flex:0 0 auto}
+.cal{position:absolute;top:calc(100% + 6px);left:0;z-index:40;width:328px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 40px rgba(24,45,31,.18);padding:14px 14px 12px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-head b{font-size:16px;letter-spacing:-.02em}
+.cal-nav{width:36px;height:36px;border-radius:6px;font-size:20px;line-height:1;color:var(--green)}
+.cal-nav:hover:not(:disabled){background:var(--cream)}
+.cal-nav:disabled{opacity:.25;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.cal-dow{font-size:12px;color:var(--muted);padding:4px 0 6px}
+.cal-dow.sun{color:#b8452f}
+.cal-day{height:44px;border-radius:6px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;font-variant-numeric:tabular-nums}
+.cal-day:hover:not(:disabled){background:var(--cream)}
+.cal-day:disabled{color:#c9cec6;cursor:default}
+.cal-day small{font-size:10px;font-weight:700;color:#b8452f}
+.cal-day.today{box-shadow:inset 0 0 0 1px var(--green)}
+.cal-day[aria-pressed="true"]{background:var(--green);color:#fff}
+.cal-day[aria-pressed="true"] small{color:#ffd77a}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.cal-foot b{color:#b8452f}
+.cal-foot button{font-size:13px;font-weight:700;color:var(--green);padding:4px 2px}
 .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 0;padding:24px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:var(--green);list-style:none;margin:0}
 .facts li{padding:0 26px}
 .facts li + li{border-left:1px solid var(--line)}
@@ -349,7 +374,8 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   .hero{min-height:520px}
   .hero .wrap{padding:64px 0 96px}
   .hero p{font-size:16px}
-  .finder{margin-top:-40px;padding:16px;gap:10px}
+  .finder{margin-top:-40px;padding:16px;gap:12px;grid-template-columns:1fr}
+  .cal{width:100%;max-width:none}
   .facts{justify-content:flex-start;font-size:13px;padding:18px 0}
   .facts li{padding:0 12px}
   .facts li:nth-child(odd){padding-left:0;border-left:0}
@@ -431,8 +457,11 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   <div class="wrap">
     <form class="finder" id="finder">
       <div class="field">
-        <label for="date">여행 날짜</label>
-        <input id="date" type="date" aria-describedby="ebHint">
+        <label for="dateBtn">여행 날짜</label>
+        <div class="date-field">
+          <button type="button" class="date-btn" id="dateBtn" aria-haspopup="dialog" aria-expanded="false" aria-describedby="ebHint"><span class="ph" id="dateText">날짜를 선택하세요</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+        </div>
+        <input type="hidden" id="date">
       </div>
       <div class="field">
         <label for="start">출발 지역</label>
@@ -1122,9 +1151,96 @@ function renderHint(){
       : `${md(ebStart())} 이후 날짜면 얼리버드 10% 할인이 돼요. 다시 오시는 분은 날짜와 상관없이 10% 할인이에요.`;
 }
 
+/* ================================================================
+   달력 팝업 — 여행 날짜 버튼을 누르면 열려요.
+   오늘 이전은 고를 수 없고, 한 달 이상 남은 날짜에는 얼리버드 "10%" 표시가 붙어요.
+   ================================================================ */
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+const fmtDate = v => { const d = new Date(v + 'T00:00:00'); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${DOW[d.getDay()]})`; };
+const CAL_MAX_MONTHS = 18;
+let cal = null;   // { el, anchor, y, m }
+
+function updateDateText(){
+  const set = (btn) => {
+    if (!btn) return;
+    const span = btn.querySelector('span');
+    span.textContent = state.date ? fmtDate(state.date) : '날짜를 선택하세요';
+    span.className = state.date ? '' : 'ph';
+  };
+  set($('dateBtn'));
+  set(document.getElementById('modalDateBtn'));
+}
+
+function closeCal(){
+  if (!cal) return;
+  cal.anchor.setAttribute('aria-expanded', 'false');
+  cal.el.remove();
+  cal = null;
+}
+
+function toggleCal(anchor){
+  if (cal && cal.anchor === anchor){ closeCal(); return; }
+  closeCal();
+  const base = state.date ? new Date(state.date + 'T00:00:00') : today();
+  const el = document.createElement('div');
+  el.className = 'cal';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', '여행 날짜 달력');
+  anchor.parentElement.appendChild(el);
+  anchor.setAttribute('aria-expanded', 'true');
+  cal = { el, anchor, y: base.getFullYear(), m: base.getMonth() };
+  renderCal();
+  el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const focusEl = el.querySelector('.cal-day[aria-pressed="true"]') || el.querySelector('.cal-day.today') || el.querySelector('.cal-day:not(:disabled)');
+  if (focusEl) focusEl.focus({ preventScroll: true });
+}
+
+function renderCal(){
+  const { el, y, m } = cal;
+  const t = today();
+  const first = new Date(y, m, 1);
+  const days = new Date(y, m + 1, 0).getDate();
+  const minMonth = t.getFullYear() * 12 + t.getMonth();
+  const cur = y * 12 + m;
+  let cells = DOW.map((d, i) => `<div class="cal-dow${i === 0 ? ' sun' : ''}">${d}</div>`).join('');
+  cells += '<div></div>'.repeat(first.getDay());
+  for (let d = 1; d <= days; d++){
+    const date = new Date(y, m, d);
+    const v = ymd(date);
+    const past = date < t;
+    const eb = !past && isEarly(v);
+    cells += `<button type="button" class="cal-day${+date === +t ? ' today' : ''}${eb ? ' eb' : ''}" data-v="${v}" aria-pressed="${v === state.date}" aria-label="${fmtDate(v)}${eb ? ', 얼리버드 10% 할인' : ''}"${past ? ' disabled' : ''}>${d}${eb ? '<small>10%</small>' : ''}</button>`;
+  }
+  el.innerHTML = `
+    <div class="cal-head">
+      <button type="button" class="cal-nav" data-nav="-1" aria-label="이전 달"${cur <= minMonth ? ' disabled' : ''}>‹</button>
+      <b>${y}년 ${m + 1}월</b>
+      <button type="button" class="cal-nav" data-nav="1" aria-label="다음 달"${cur >= minMonth + CAL_MAX_MONTHS ? ' disabled' : ''}>›</button>
+    </div>
+    <div class="cal-grid">${cells}</div>
+    <div class="cal-foot"><span><b>10%</b> 얼리버드 할인 날짜</span>${state.date ? '<button type="button" data-clear>날짜 지우기</button>' : ''}</div>`;
+}
+
+document.addEventListener('click', e => {
+  if (!cal) return;
+  if (cal.el.contains(e.target)){
+    const nav = e.target.closest('[data-nav]');
+    const day = e.target.closest('.cal-day');
+    if (nav){ const d = new Date(cal.y, cal.m + Number(nav.dataset.nav), 1); cal.y = d.getFullYear(); cal.m = d.getMonth(); renderCal(); }
+    else if (day && !day.disabled){ const a = cal.anchor; closeCal(); setDate(day.dataset.v); a.focus(); }
+    else if (e.target.closest('[data-clear]')){ const a = cal.anchor; closeCal(); setDate(''); a.focus(); }
+    return;
+  }
+  if (!cal.anchor.contains(e.target)) closeCal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && cal){ e.preventDefault(); e.stopPropagation(); const a = cal.anchor; closeCal(); a.focus(); }
+}, true);
+
 function setDate(v){
   state.date = v || '';
   $('date').value = state.date;
+  updateDateText();
   renderHint();
   render();
   updateModalPrice();
@@ -1199,7 +1315,7 @@ function openTour(i){
     <h4>기사님이 함께해요</h4>
     <p class="check">운전은 물론, 관광지마다 그곳 이야기를 해설해 드리고 원하시면 사진도 찍어 드려요.</p>
     <h4>여행 날짜</h4>
-    <div class="field" style="max-width:260px;margin-top:10px"><input id="modalDate" type="date" aria-label="여행 날짜" value="${state.date}" min="${ymd(today())}"></div>
+    <div class="date-field" style="max-width:280px;margin-top:10px"><button type="button" class="date-btn" id="modalDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="여행 날짜 선택"><span class="${state.date ? '' : 'ph'}">${state.date ? fmtDate(state.date) : '날짜를 선택하세요'}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>
     <p class="check" id="modalEb"></p>
     <h4>예약 전에</h4>
     <p class="check">관광지 입장료가 포함된 금액이에요. 식사와 개인 경비는 별도이고, 출발 2일 전에 탑승 안내 문자를 드려요. 재방문 고객은 날짜와 상관없이 10% 할인돼요.</p>`;
@@ -1207,7 +1323,7 @@ function openTour(i){
   state.cmp = i;        // 마지막으로 본 코스를 렌터카 비교에도 반영
   renderCompare();
   updateModalPrice();
-  $('modalDate').addEventListener('change', e => setDate(e.target.value));
+  $('modalDateBtn').addEventListener('click', e => toggleCal(e.currentTarget));
   detail.showModal();
 }
 
@@ -1228,9 +1344,8 @@ $('products').addEventListener('click', e => {
   if (card) openTour(Number(card.dataset.i));
 });
 $('closeDetail').addEventListener('click', () => detail.close());
-detail.addEventListener('close', () => { state.open = null; });
-$('date').min = ymd(today());
-$('date').addEventListener('change', e => setDate(e.target.value));
+detail.addEventListener('close', () => { state.open = null; closeCal(); });
+$('dateBtn').addEventListener('click', e => toggleCal(e.currentTarget));
 detail.addEventListener('click', e => {
   if (e.target !== detail) return;
   const r = detail.getBoundingClientRect();
@@ -1258,6 +1373,7 @@ $('finder').addEventListener('submit', e => {
 $('reset').addEventListener('click', () => {
   Object.assign(state, { season: defaultSeason(), tag: 'all', start: 'all', date: '' });
   $('finder').reset();
+  updateDateText();
   renderHint();
   render();
 });
