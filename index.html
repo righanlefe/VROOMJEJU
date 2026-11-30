@@ -165,7 +165,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .receipt.ours .total b{color:var(--green)}
 .receipt .r-foot{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
 .stamp{position:absolute;right:-16px;top:-22px;background:var(--paper);width:76px;height:76px;border:2px solid #b8452f;border-radius:50%;color:#b8452f;display:grid;place-items:center;text-align:center;font-size:12px;font-weight:800;line-height:1.25;transform:rotate(-14deg);opacity:.82}
-.compare-foot{margin-top:28px;font-size:13px;color:var(--muted)}
+.compare-foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:860px}
+.split{display:inline-flex;background:var(--cream);border-radius:6px;padding:4px;margin-bottom:18px}
+.split button{padding:8px 14px;border-radius:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.split button[aria-pressed="true"]{background:#fff;color:var(--green);box-shadow:0 1px 3px rgba(32,42,35,.12)}
+.receipt ul + ul{margin-top:0}
 
 /* 소개 */
 .why{display:grid;grid-template-columns:1fr 1.3fr;gap:70px}
@@ -414,22 +418,29 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <div class="compare-copy">
         <p class="label">렌터카와 비교</p>
         <h2>렌터카 빌릴 돈이면,<br>하루가 통째로 편해져요.</h2>
-        <p>뚜벅이 1명 기준으로 직접 계산해 봤어요. 둘이 렌터카를 빌려 동쪽을 하루 도는 경우와, 부릉제주 동부 코스를 비교했습니다.</p>
+        <p>4월에 소형 렌터카를 빌려 동부 코스와 같은 길을 하루 돈다고 치고, 1명이 내는 돈을 계산해 봤어요. 혼자 여행이라면 차이가 훨씬 커집니다.</p>
         <p class="after">숫자에 안 들어간 것도 있어요. 운전하느라 못 보는 바다, 주차 자리 찾느라 버리는 20분, 다음 장소 검색하던 시간 같은 것들이요.</p>
+      </div>
+      <div class="receipts-wrap">
+      <div class="split" role="group" aria-label="렌터카 인원">
+        <button type="button" data-split="2" aria-pressed="true">둘이 나눠 낼 때</button>
+        <button type="button" data-split="1" aria-pressed="false">혼자 빌릴 때</button>
       </div>
       <div class="receipts">
         <div class="receipt">
           <h3>렌터카로 하루</h3>
-          <p class="sub">2명이 빌려서 나눠 낼 때 · 1인 기준</p>
+          <p class="sub" id="rentSub">2명이 빌려서 나눠 낼 때 · 1인 기준</p>
+          <ul id="rentList">
+            <li><span>소형차 대여 (1일)</span><i></i><b>25,000원</b></li>
+            <li><span>완전자차 보험</span><i></i><b>10,000원</b></li>
+            <li><span>기름값 (약 130km)</span><i></i><b>9,000원</b></li>
+            <li><span>주차비</span><i></i><b>1,000원</b></li>
+            <li><span>유채꽃밭 입장료</span><i></i><b>1,000원</b></li>
+          </ul>
           <ul>
-            <li><span>차량 대여 (1일)</span><i></i><b class="todo">00,000원</b></li>
-            <li><span>자차 보험</span><i></i><b class="todo">0,000원</b></li>
-            <li><span>기름값</span><i></i><b class="todo">0,000원</b></li>
-            <li><span>주차비</span><i></i><b class="todo">0,000원</b></li>
-            <li><span>관광지 입장료</span><i></i><b class="todo">0,000원</b></li>
             <li><span>운전 · 길 찾기</span><i></i><b>직접</b></li>
           </ul>
-          <div class="total"><span>합계</span><b class="todo">00,000원</b></div>
+          <div class="total"><span>합계</span><b id="rentTotal">약 46,000원</b></div>
         </div>
         <div class="receipt ours">
           <h3>부릉제주로 하루</h3>
@@ -446,9 +457,10 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <p class="r-foot">식사 · 음료 · 개인 경비는 별도</p>
         </div>
       </div>
+      </div>
     </div>
     <div class="wrap">
-      <p class="compare-foot">렌터카 요금은 시기와 차종에 따라 달라요. 위 금액은 <span class="todo">0000년 0월</span> 제주 소형차 기준 예시입니다.</p>
+      <p class="compare-foot">대략적인 계산이에요. 4월 소형차 1일 대여 약 5만 원, 완전자차 보험 약 2만 원, 기름값은 동부 일주 약 130km를 리터당 12km·1,700원으로 잡았어요. 렌터카 요금은 날짜와 업체에 따라 2배 넘게 차이 날 수 있고, 유채꽃밭 입장료는 농장마다 1,000~3,000원으로 달라요.</p>
     </div>
   </section>
 
@@ -834,7 +846,30 @@ $('reset').addEventListener('click', () => {
   render();
 });
 
+/* ================================================================
+   렌터카 비교 계산 — 금액(1대 기준)을 바꾸면 영수증이 자동으로 다시 계산돼요.
+   shared: true 는 함께 탄 사람끼리 나눠 내는 항목, false 는 1인당 드는 항목
+   ================================================================ */
+const RENTAL = [
+  { name: '소형차 대여 (1일)', cost: 50000, shared: true },
+  { name: '완전자차 보험', cost: 20000, shared: true },
+  { name: '기름값 (약 130km)', cost: 18000, shared: true },
+  { name: '주차비', cost: 2000, shared: true },
+  { name: '유채꽃밭 입장료', cost: 1000, shared: false }
+];
+const roundK = n => Math.round(n / 1000) * 1000;
+function renderRental(people){
+  const rows = RENTAL.map(r => ({ name: r.name, won: roundK(r.shared ? r.cost / people : r.cost) }));
+  const total = rows.reduce((a, r) => a + r.won, 0);
+  $('rentList').innerHTML = rows.map(r => `<li><span>${r.name}</span><i></i><b>${money(r.won)}</b></li>`).join('');
+  $('rentTotal').textContent = `약 ${money(total)}`;
+  $('rentSub').textContent = people > 1 ? '2명이 빌려서 나눠 낼 때 · 1인 기준' : '혼자 빌려서 다 낼 때';
+  document.querySelectorAll('[data-split]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.split) === people));
+}
+document.querySelectorAll('[data-split]').forEach(b => b.addEventListener('click', () => renderRental(Number(b.dataset.split))));
+
 render();
+renderRental(2);
 </script>
 </body>
 </html>
