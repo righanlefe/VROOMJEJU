@@ -238,7 +238,8 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 .modalfoot div{display:flex;gap:8px}
 
 /* 도착 첫날 */
-.arrive{margin-top:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:var(--cream);border-radius:10px;padding:34px 36px}
+.arrive-sec{padding-top:0}
+.arrive{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:var(--cream);border-radius:10px;padding:34px 36px}
 .arrive h2{font-size:clamp(24px,3vw,32px)}
 .arrive p{margin-top:12px;color:var(--muted)}
 .arrive .leave{margin-top:16px;font-size:15px;color:var(--ink)}
@@ -264,13 +265,13 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 .deals-note{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 26px;font-size:13px;color:var(--muted)}
 .r-eb{margin-top:6px;text-align:right;font-size:13px;color:var(--muted)}
 .r-eb b{color:var(--green)}
-.r-save{margin-top:12px;text-align:center;font-size:16px;font-weight:800;color:#fff;background:var(--green);border-radius:4px;padding:10px 8px;letter-spacing:-.02em}
-.saving{margin-top:26px;background:var(--green);color:#fff;border-radius:8px;padding:22px 24px;display:grid;gap:2px}
+.r-save{margin-top:12px;padding-top:12px;border-top:1px dashed #cfcab9;text-align:center;font-size:16px;font-weight:800;color:var(--green);letter-spacing:-.02em}
+.saving{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:4px}
 .saving[hidden]{display:none}
-.saving .s-label{font-size:14px;font-weight:600;color:#cfe0d4}
-.saving strong{font-size:clamp(40px,5vw,56px);font-weight:850;letter-spacing:-.05em;line-height:1.1}
-.saving .s-sub{font-size:15px;color:#e3eedf}
-.saving .s-sub b{color:#ffd77a}
+.saving .s-label{font-size:14px;font-weight:600;color:var(--muted)}
+.saving strong{font-size:clamp(40px,5vw,56px);font-weight:850;letter-spacing:-.05em;line-height:1.05;color:var(--green)}
+.saving .s-sub{font-size:15px;color:var(--muted)}
+.saving .s-sub b{color:#b8452f}
 .r-save:empty{display:none}
 .cmp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
 .cmp-controls label{font-size:14px;font-weight:700}
@@ -336,7 +337,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   .why,.faq-wrap{gap:30px}
   .reasons{grid-template-columns:1fr;gap:22px}
   .receipts{grid-template-columns:1fr;gap:28px}
-  .arrive{grid-template-columns:1fr;gap:22px;padding:24px 20px;margin-top:28px}
+  .arrive{grid-template-columns:1fr;gap:22px;padding:24px 20px}
   .deals{grid-template-columns:1fr}
   .deal + .deal{border-left:0;border-top:1px dashed #cfcab9}
   .deal{padding:20px}
@@ -416,21 +417,6 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <li>25년 차 드림고속 버스로 운행</li>
       <li>카카오톡으로 간편 예약</li>
     </ul>
-
-    <div class="arrive">
-      <div>
-        <p class="label">도착하는 날 · 떠나는 날</p>
-        <h2>오전 비행기로 왔다면,<br>캐리어 들고 바로 타세요.</h2>
-        <p>체크인 시간까지 캐리어 끌고 카페를 전전할 필요 없어요. 짐은 버스 짐칸에 실어 두고, 제주에 내린 첫날부터 바로 여행을 시작하세요.</p>
-        <p class="leave">떠나는 날도 마찬가지예요. 저녁 비행기라면 짐 맡길 곳 찾지 말고 마지막 하루를 꽉 채워 보세요. 코스별 도착 시간은 예약할 때 꼭 확인해 주세요.</p>
-      </div>
-      <ol class="arrive-steps">
-        <li><time>오전 8시 전후</time>제주공항 도착</li>
-        <li><time>택시로 약 15분</time><span class="soft">제주공항 → 제주종합경기장</span></li>
-        <li><time>09:00</time>시계탑 앞에서 탑승, 캐리어는 짐칸에</li>
-        <li><time>하루 종일</time>가벼운 몸으로 제주 여행</li>
-      </ol>
-    </div>
   </div>
 
   <section id="season">
@@ -556,6 +542,25 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     </div>
     <div class="wrap">
       <p class="compare-foot" id="cmpFoot"></p>
+    </div>
+  </section>
+
+  <section class="arrive-sec" aria-label="도착하는 날과 떠나는 날">
+    <div class="wrap">
+      <div class="arrive">
+        <div>
+          <p class="label">도착하는 날 · 떠나는 날</p>
+          <h2>오전 비행기로 왔다면,<br>캐리어 들고 바로 타세요.</h2>
+          <p>체크인 시간까지 캐리어 끌고 카페를 전전할 필요 없어요. 짐은 버스 짐칸에 실어 두고, 제주에 내린 첫날부터 바로 여행을 시작하세요.</p>
+          <p class="leave">떠나는 날도 마찬가지예요. 저녁 비행기라면 짐 맡길 곳 찾지 말고 마지막 하루를 꽉 채워 보세요. 코스별 도착 시간은 예약할 때 꼭 확인해 주세요.</p>
+        </div>
+        <ol class="arrive-steps">
+          <li><time>오전 8시 전후</time>제주공항 도착</li>
+          <li><time>택시로 약 15분</time><span class="soft">제주공항 → 제주종합경기장</span></li>
+          <li><time>09:00</time>시계탑 앞에서 탑승, 캐리어는 짐칸에</li>
+          <li><time>하루 종일</time>가벼운 몸으로 제주 여행</li>
+        </ol>
+      </div>
     </div>
   </section>
 
