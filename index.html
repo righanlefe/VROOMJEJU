@@ -4,7 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>부릉제주 | 제주 원데이 버스 투어</title>
-<meta name="description" content="부릉제주 제주 원데이 버스 투어.">
+<meta name="description" content="렌터카 없이 떠나는 제주 원데이 버스 투어, 부릉제주. 시즌별 핫플과 포토 스팟을 전문 기사님과 함께 하루에 알차게 둘러보세요. 1인 여행자 매칭도 가능해요.">
+<meta name="theme-color" content="#1f4d3a">
+<!-- 링크 공유(카카오톡·인스타그램 등) 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="부릉제주">
+<meta property="og:title" content="부릉제주 | 뚜벅이 여행자를 위한 제주 원데이 버스 투어">
+<meta property="og:description" content="비행기, 숙소 예약하고 부릉제주 예약하면 제주 여행 준비 끝! 렌터카 없이 제주 핵심 코스를 편하게 즐기세요.">
+<!-- 사이트 주소가 정해지면 아래 이미지 경로를 전체 주소(https://...)로 바꿔주세요 -->
+<meta property="og:image" content="images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="images/hero-spring.webp">
 <style>
 :root{
   --green:#1f4d3a;
@@ -26,7 +43,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Pretendard","Noto Sans KR",sans-serif;color:var(--text);background:#f9fbfa;line-height:1.6}
+body{margin:0;font-family:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;color:var(--text);background:#f9fbfa;line-height:1.6}
 a{text-decoration:none;color:inherit}
 img{display:block;max-width:100%}
 button{font:inherit}
@@ -66,9 +83,9 @@ button{font:inherit}
   overflow:hidden;
   background:
     linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.1)),
-    url('4월 봄(벚꽃과 유채꽃).jpg') center/cover no-repeat;
+    url('images/hero-spring.webp') center/cover no-repeat;
 }
-.hero-photo::after{content:'오늘 예약 문의 가능';position:absolute;left:18px;bottom:18px;background:rgba(22,24,29,.7);color:#fff;padding:10px 14px;border-radius:999px;font-size:14px;font-weight:800}
+.hero-photo::after{content:'매일 09:00~18:00 예약 문의 가능';position:absolute;left:18px;bottom:18px;background:rgba(22,24,29,.7);color:#fff;padding:10px 14px;border-radius:999px;font-size:14px;font-weight:800}
 .side-list{display:grid;gap:10px;margin-top:14px}
 .side-item{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#fff}
 .side-item strong{display:block;color:var(--ink);margin-bottom:4px}
@@ -142,50 +159,47 @@ section{padding:34px 0}
 .detail-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 @media (max-width:1080px){.hero-grid,.layout,.highlight-grid,.review-grid,.info-grid{grid-template-columns:1fr 1fr}.course-grid{grid-template-columns:1fr}.highlight-grid .highlight-card:last-child,.review-grid .review-card:last-child,.info-grid .info-card:last-child{grid-column:span 2}.layout{grid-template-columns:1fr}}
 @media (max-width:820px){.nav,.header-actions .btn-line{display:none}.mobile-menu{display:grid;place-items:center}.nav.open{display:flex;position:absolute;left:16px;right:16px;top:82px;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}.hero-grid,.highlight-grid,.review-grid,.info-grid,.footer-inner,.cta-box,.detail-grid{grid-template-columns:1fr;flex-direction:column}.course-grid{grid-template-columns:1fr}.hero-copy,.hero-side,.section-card,.sticky-reserve{padding:22px}.hero h1{font-size:42px}.highlight-grid .highlight-card:last-child,.review-grid .review-card:last-child,.info-grid .info-card:last-child{grid-column:span 1}}
-.hero-buttons{
-  display:flex;
-  gap:12px;
-  margin-top:20px;
-  flex-wrap:wrap;
+.hero-buttons{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn-outline{background:#fff;border:2px solid var(--green);color:var(--green)}
+.btn-outline:hover{background:var(--green);color:#fff}
+
+/* 고정 헤더에 섹션 제목이 가려지지 않도록 */
+section[id],#reserve{scroll-margin-top:96px}
+
+/* 키보드 사용자를 위한 포커스 표시 */
+a:focus-visible,button:focus-visible{outline:3px solid #7fb89c;outline-offset:3px}
+
+/* FAQ: 버튼으로 변경 */
+.faq-q{width:100%;border:0;background:none;padding:0;text-align:left;font-size:inherit}
+.faq-icon{flex:0 0 auto;font-size:20px;line-height:1;transition:transform .2s ease}
+.faq-item.active .faq-icon{transform:rotate(45deg)}
+
+/* 한글 단어 중간에서 줄이 끊기지 않도록 */
+body{word-break:keep-all;overflow-wrap:break-word}
+
+@media (max-width:480px){
+  .logo small{display:none}
+  .logo-image{width:52px}
+  .header-actions .btn-primary{padding:11px 16px}
+  .hero h1{font-size:34px}
+  .hero p{font-size:16px}
 }
 
-.btn-outline{
-  padding:12px 20px;
-  border:2px solid #2e7d32;
-  color:#2e7d32;
-  border-radius:999px;
-  font-weight:600;
-  text-decoration:none;
-  transition:all .2s;
+/* 모바일 하단 고정 예약 바 */
+.mobile-cta{display:none}
+@media (max-width:820px){
+  .mobile-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mobile-cta .btn{padding:13px 10px;font-size:15px}
+  .footer{padding-bottom:110px}
 }
-
-.btn-outline:hover{
-  background:#2e7d32;
-  color:white;
-}
-
-.btn-primary{
-  padding:12px 20px;
-  background:#2e7d32;
-  color:white;
-  border-radius:999px;
-  font-weight:600;
-  text-decoration:none;
-  box-shadow:0 4px 12px rgba(0,0,0,0.1);
-  transition:all .2s;
-}
-
-.btn-primary:hover{
-  transform:translateY(-2px);
-  box-shadow:0 6px 18px rgba(0,0,0,0.15);
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="container header">
     <a class="logo" href="#top" aria-label="부릉제주 홈으로 이동">
-      <img class="logo-image" src="logo.png" alt="부릉제주 로고">
+      <picture><source srcset="images/logo.webp" type="image/webp"><img class="logo-image" src="images/logo.png" alt="부릉제주 로고" width="72" height="72"></picture>
       <div>
         부릉제주
         <small>JEJU ONE DAY BUS TOUR</small>
@@ -202,7 +216,7 @@ section{padding:34px 0}
     <div class="header-actions">
       <a class="btn btn-line" href="#courses">코스 보기</a>
       <a class="btn btn-primary" href="#reserve">예약하기</a>
-      <button class="mobile-menu" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
+      <button class="mobile-menu" id="mobileMenuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu">☰</button>
     </div>
   </div>
 </header>
@@ -217,13 +231,13 @@ section{padding:34px 0}
         
         <div class="hero-actions">
           <a class="btn btn-primary" href="#courses">이번 시즌 코스 보기</a>
-          <a class="btn btn-kakao" href="https://pf.kakao.com/_YOUR_CHANNEL" target="_blank" rel="noopener">카카오톡 채널 문의</a>
-          <a class="btn btn-naver" href="https://smartstore.naver.com/YOUR_STORE" target="_blank" rel="noopener">네이버 스토어 바로가기</a>
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_YOUR_CHANNEL" data-link="kakao" target="_blank" rel="noopener">카카오톡 채널 문의</a>
+          <a class="btn btn-naver" href="https://smartstore.naver.com/YOUR_STORE" data-link="naver" target="_blank" rel="noopener">네이버 스토어 바로가기</a>
         </div>
       </div>
 
       <div class="hero-side">
-        <div class="hero-photo"></div>
+        <div class="hero-photo" role="img" aria-label="벚꽃과 유채꽃이 핀 제주의 봄 풍경"></div>
         <div class="side-list">
           <div class="side-item">
             <div>
@@ -256,7 +270,7 @@ section{padding:34px 0}
       <div class="highlight-grid">
         <article class="highlight-card">
           <h3>동선 고민 없이</h3>
-          <p>처음 제주에 와도 괜찮도록 핵심 스팟만 골라 요즘 제일 핫한 곳과 감성 카페를 함께 묶어 하루가 지루하지 않게을 놓치지 않도록 구성했습니다.</p>
+          <p>처음 제주에 와도 괜찮도록 핵심 스팟만 골라 요즘 제일 핫한 곳과 감성 카페를 함께 묶어 하루가 지루하지 않도록 구성했습니다.</p>
         </article>
         <article class="highlight-card">
           <h3>사진 잘 나오는 코스</h3>
@@ -268,7 +282,7 @@ section{padding:34px 0}
         </article>
         <article class="highlight-card">
           <h3>혼자서도 괜찮아요</h3>
-          <p>혼자서 여행하나요 ? 혼자 온 여행객도 서로 사진도 찍어주고 같이 투어를 즐길 수 있도록 원한다면 일일 여행 친구를 매칭해드려요.(선택사항) </p>
+          <p>혼자서 여행하나요? 혼자 온 여행객도 서로 사진도 찍어주고 같이 투어를 즐길 수 있도록 원한다면 일일 여행 친구를 매칭해드려요.(선택사항) </p>
         </article>
       </div>
     </div>
@@ -290,7 +304,7 @@ section{padding:34px 0}
 
           <aside class="sticky-reserve" id="reserve">
             <h3>지금 예약하기</h3>
-            <p>예약을 완료하시고 예약확정문자(알림톡)이 도착했는지 꼭 확인해주세요.</p>
+            <p>예약을 완료하시고 예약확정문자(알림톡)가 도착했는지 꼭 확인해주세요.</p>
             <div class="reserve-note">여행코스 선택 → 예약 및 결제 → 예약확정문자(알림톡)수신 → 여행 2일 전 투어 유의 사항 안내 → 여행 당일 투어 출발(부릉부릉🚌)</div>
             <div class="reserve-list">
               <div class="reserve-row"><span>여행 일정 및 예약 문의</span><strong>카카오톡 채널</strong></div>
@@ -298,8 +312,8 @@ section{padding:34px 0}
               <div class="reserve-row"><span>운영 시간</span><strong>09:00~18:00 매일 문의 가능</strong></div>
             </div>
             <div class="reserve-actions">
-              <a class="btn btn-kakao reserve-link" href="https://pf.kakao.com/_YOUR_CHANNEL" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a>
-              <a class="btn btn-naver reserve-link" href="https://smartstore.naver.com/YOUR_STORE" target="_blank" rel="noopener">네이버 스토어 바로가기</a>
+              <a class="btn btn-kakao reserve-link" href="https://pf.kakao.com/_YOUR_CHANNEL" data-link="kakao" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a>
+              <a class="btn btn-naver reserve-link" href="https://smartstore.naver.com/YOUR_STORE" data-link="naver" target="_blank" rel="noopener">네이버 스토어 바로가기</a>
               <a class="btn btn-line reserve-link" href="#faq">자주 묻는 질문 보기</a>
             </div>
             <div class="notice">※ 제주 현지 사정 및 모객 상황에 따라 <strong>2일 전까지 투어가 취소</strong> 될 수 있어요. 이러한 경우 요금은 <strong>100% 환불 됩니다.</strong></div>
@@ -313,8 +327,8 @@ section{padding:34px 0}
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>여행자 후기 분위기</h2>
-          <p>실제 운영 시에는 네이버 리뷰, 카카오 문의 후기, 사진 후기를 여기에 반영하면 전환에 도움이 됩니다.</p>
+          <h2>여행자 후기</h2>
+          <p>부릉제주와 함께한 여행자들이 남겨준 이야기예요.</p>
         </div>
       </div>
       <div class="review-grid">
@@ -374,10 +388,10 @@ section{padding:34px 0}
           <p>항공, 숙소 예약하고 부릉제주 예약하면 제주 여행 끝 ! 제주 여행 전문 기사님과 함께하는 가볍고 스트레스 없는 제주여행 하고 싶다면 ? <br>
                부릉제주는 예약만 받고 위탁하는 것이 아닌, 제주도 여행 컨설턴트 지금제주 여행사와 25년 이상 제주에서 관광버스를 운영하고 있는 드림고속이 직접 운영합니다.</p>
 <div class="hero-buttons">
-  <a href="https://www.dreamexpress.co.kr" target="_blank" class="btn-outline">
+  <a href="https://www.dreamexpress.co.kr" target="_blank" rel="noopener" class="btn btn-outline">
     드림고속 홈페이지
   </a>
-  <a href="https://instagram.com/jigeum.jeju/" target="_blank" class="btn-primary">
+  <a href="https://instagram.com/jigeum.jeju/" target="_blank" rel="noopener" class="btn btn-primary">
     지금제주 인스타그램
   </a>
 </div>
@@ -398,39 +412,39 @@ section{padding:34px 0}
       </div>
       <div class="faq-list">
         <article class="faq-item active">
-          <div class="faq-q">비가 와도 투어가 진행되나요?<span>＋</span></div>
+          <button class="faq-q" type="button" aria-expanded="false">비가 와도 투어가 진행되나요?<span class="faq-icon" aria-hidden="true">＋</span></button>
           <div class="faq-a">기본적으로 우천 시에도 진행할 수 있지만, 기상 상황에 따라 일부 코스가 조정될 수 있습니다.</div>
         </article>
         <article class="faq-item">
-          <div class="faq-q">혼자 신청해도 되나요?<span>＋</span></div>
+          <button class="faq-q" type="button" aria-expanded="false">혼자 신청해도 되나요?<span class="faq-icon" aria-hidden="true">＋</span></button>
           <div class="faq-a">네. 1인 여행자도 환영합니다. 원하신다면 다른 1인 여행자와 하루동안 함께 여행할 수 있도록 매칭해드려요. 매칭을 원하시면 카카오톡채널로 신청해주세요.</div>
         </article>
         <article class="faq-item">
-          <div class="faq-q">출발 최소 인원 제한이 있나요?<span>＋</span></div>
+          <button class="faq-q" type="button" aria-expanded="false">출발 최소 인원 제한이 있나요?<span class="faq-icon" aria-hidden="true">＋</span></button>
           <div class="faq-a">네, 투어의 원활한 운영을 위해 5명 미만이 모객되는 경우 투어가 취소될 수 있어요. 요금은 100% 환불됩니다. </div>
         </article>
 <article class="faq-item">
-          <div class="faq-q">영유아의 요금은 어떻게 되나요?<span>＋</span></div>
+          <button class="faq-q" type="button" aria-expanded="false">영유아의 요금은 어떻게 되나요?<span class="faq-icon" aria-hidden="true">＋</span></button>
           <div class="faq-a">48개월 미만은 무료로 이용 가능해요. 단, 차량 내 안전을 위한 카시트는 대여하거나 직접 준비하셔야 합니다. 대여를 희망하는 경우 문의해주세요.</div>
         </article>
 <article class="faq-item">
-          <div class="faq-q">미취학 어린이가 있는데 카시트를 대여할 수 있나요?<span>＋</span></div>
+          <button class="faq-q" type="button" aria-expanded="false">미취학 어린이가 있는데 카시트를 대여할 수 있나요?<span class="faq-icon" aria-hidden="true">＋</span></button>
           <div class="faq-a">만 6세(유치원)까지는 어린이 카시트를 설치하고 탑승해야합니다. 카시트는 대여하는 경우 대여료가 발생해요. 대여가 필요하신 경우 꼭 문의해주세요.</div>
         </article>
 <article class="faq-item">
-          <div class="faq-q">반려동물과 함께 탑승할 수 있나요?<span>＋</span></div>
+          <button class="faq-q" type="button" aria-expanded="false">반려동물과 함께 탑승할 수 있나요?<span class="faq-icon" aria-hidden="true">＋</span></button>
           <div class="faq-a">죄송하지만 반려동물과 다른 승객들의 안전을 위하여 함께 탑승은 어렵습니다.</div>
         </article>
 <article class="faq-item">
-          <div class="faq-q">코스에 포함된 관광지를 입장하지 않는 경우 관람료를 환불해주실 수 있나요?<span>＋</span></div>
+          <button class="faq-q" type="button" aria-expanded="false">코스에 포함된 관광지를 입장하지 않는 경우 관람료를 환불해주실 수 있나요?<span class="faq-icon" aria-hidden="true">＋</span></button>
           <div class="faq-a">관광지의 관람료의 경우 투어가 진행되면서 모두 예약이 완료되기 때문에 입장하지 않으시더라도 환불이 불가합니다.</div>
         </article>
 <article class="faq-item">
-          <div class="faq-q">공항에서 바로 탑승하러 오는데 캐리어 보관이 가능한가요?<span>＋</span></div>
+          <button class="faq-q" type="button" aria-expanded="false">공항에서 바로 탑승하러 오는데 캐리어 보관이 가능한가요?<span class="faq-icon" aria-hidden="true">＋</span></button>
           <div class="faq-a">차량 내 적재함에 캐리어 보관이 가능합니다. 다만 보관한 캐리어의 파손에 대해서는 책임지지 않는 점 꼭 유의해주시기 바랍니다.</div>
         </article>
 <article class="faq-item">
-          <div class="faq-q">중간에 합류하거나 또는 중간에 취소할 수 있나요?<span>＋</span></div>
+          <button class="faq-q" type="button" aria-expanded="false">중간에 합류하거나 또는 중간에 취소할 수 있나요?<span class="faq-icon" aria-hidden="true">＋</span></button>
           <div class="faq-a">시간에 맞춰 차량(관람지 주차장 등 정차지)으로 찾아오시는 경우 중간 합류가 가능합니다. 중간에 투어를 중단하고 개별적으로 움직이시는 경우 원활한 투어 진행을 위해 기사님께 알려주시기 바라며, 중간에 중단하더라도 투어 비용의 부분환불은 어렵다는 점 유의바랍니다.</div>
         </article>
       </div>
@@ -453,7 +467,12 @@ section{padding:34px 0}
   </div>
 </footer>
 
-<div class="detail" id="detailModal">
+<nav class="mobile-cta" aria-label="빠른 예약">
+  <a class="btn btn-kakao" href="https://pf.kakao.com/_YOUR_CHANNEL" data-link="kakao" target="_blank" rel="noopener">카카오톡 문의</a>
+  <a class="btn btn-naver" href="https://smartstore.naver.com/YOUR_STORE" data-link="naver" target="_blank" rel="noopener">네이버 예약</a>
+</nav>
+
+<div class="detail" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true">
   <div class="detail-box">
     <img class="detail-image" id="detailImage" alt="투어 이미지">
     <div class="detail-body">
@@ -462,7 +481,7 @@ section{padding:34px 0}
           <div class="course-meta" id="detailBadges"></div>
           <h2 id="detailTitle"></h2>
         </div>
-        <button class="close-btn" type="button" id="closeDetailBtn">✕</button>
+        <button class="close-btn" type="button" id="closeDetailBtn" aria-label="상세 정보 닫기">✕</button>
       </div>
       <p class="detail-desc" id="detailDesc"></p>
       <div class="detail-grid">
@@ -474,14 +493,30 @@ section{padding:34px 0}
       <strong style="color:#16181d;display:block;margin-bottom:8px;">주요 경유지</strong>
       <ul class="detail-route" id="detailRoute"></ul>
       <div class="detail-actions">
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_YOUR_CHANNEL" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
-        <a class="btn btn-naver" href="https://smartstore.naver.com/YOUR_STORE" target="_blank" rel="noopener">네이버 스토어 보기</a>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_YOUR_CHANNEL" data-link="kakao" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+        <a class="btn btn-naver" href="https://smartstore.naver.com/YOUR_STORE" data-link="naver" target="_blank" rel="noopener">네이버 스토어 보기</a>
       </div>
     </div>
   </div>
 </div>
 
 <script>
+/* ================================================================
+   ★ 예약 링크 설정 — 여기 두 줄만 실제 주소로 바꾸면
+     페이지 안의 모든 카카오톡/네이버 버튼에 한 번에 적용됩니다.
+   ================================================================ */
+const LINKS = {
+  kakao: 'https://pf.kakao.com/_YOUR_CHANNEL',      // 카카오톡 채널 주소
+  naver: 'https://smartstore.naver.com/YOUR_STORE'  // 네이버 스마트스토어 주소
+};
+
+document.querySelectorAll('[data-link]').forEach(a => {
+  const url = LINKS[a.dataset.link];
+  if (url) a.href = url;
+});
+
+/* 코스 데이터 — 계절 키는 spring / summer / autumn / winter 중 하나를 사용하세요.
+   해당 계절 코스가 있으면 오늘 날짜에 맞는 탭이 자동으로 먼저 열립니다. */
 const seasonData = {
   spring: {
   label: '봄',
@@ -496,7 +531,7 @@ const seasonData = {
       start: '제주시권 출발',
       meta: ['성산권', '포토 스팟', '벚꽃', '유채꽃'],
       route: ['제주시 출발(09:00)', '성산일출봉 유채꽃밭(10:00~11:00)', '광치기 해변 구경 및 자율식사(12:00~13:00)', '동화마을 스타벅스 리저브, 지브리카페(14:00~15:00)', '녹산로(15:30~16:30)'],
-      image: '봄 동쪽 성산일출봉 유채꽃.png'
+      image: 'images/course-east-spring.webp'
     },
     {
       title: '서쪽 힐링 바다 투어',
@@ -533,11 +568,20 @@ const detailModal = document.getElementById('detailModal');
 const closeDetailBtn = document.getElementById('closeDetailBtn');
 const navMenu = document.getElementById('navMenu');
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-let currentSeason = 'spring';
+let lastFocused = null;
+
+function seasonOfToday(){
+  const m = new Date().getMonth() + 1;
+  if (m >= 3 && m <= 5) return 'spring';
+  if (m >= 6 && m <= 8) return 'summer';
+  if (m >= 9 && m <= 11) return 'autumn';
+  return 'winter';
+}
+let currentSeason = seasonData[seasonOfToday()] ? seasonOfToday() : Object.keys(seasonData)[0];
 
 function renderTabs(){
   seasonTabs.innerHTML = Object.entries(seasonData).map(([key, value]) => {
-    return `<button class="tab-btn ${key === currentSeason ? 'active' : ''}" data-season="${key}">${value.label}</button>`;
+    return `<button class="tab-btn ${key === currentSeason ? 'active' : ''}" type="button" data-season="${key}" aria-pressed="${key === currentSeason}">${value.label}</button>`;
   }).join('');
 }
 
@@ -545,7 +589,7 @@ function renderCourses(){
   const items = seasonData[currentSeason].items;
   courseGrid.innerHTML = items.map((item, index) => `
     <article class="course-card" data-index="${index}">
-      <div class="course-image" style="background-image:url('${item.image}')"></div>
+      <div class="course-image" role="img" aria-label="${item.title} 대표 사진" style="background-image:url('${item.image}')"></div>
       <div class="course-body">
         <div class="course-meta">${item.badges.map(tag => `<span class="badge">${tag}</span>`).join('')}</div>
         <h3>${item.title}</h3>
@@ -554,7 +598,7 @@ function renderCourses(){
         <ul class="route-list">${item.route.map(stop => `<li>${stop}</li>`).join('')}</ul>
         <div class="course-bottom">
           <div class="price">₩${item.price}<small>/ 1인</small></div>
-          <button class="btn btn-line" type="button">상세 보기</button>
+          <button class="btn btn-line" type="button" aria-label="${item.title} 상세 보기">상세 보기</button>
         </div>
       </div>
     </article>
@@ -563,7 +607,10 @@ function renderCourses(){
 
 function openDetail(index){
   const item = seasonData[currentSeason].items[index];
-  document.getElementById('detailImage').src = item.image;
+  lastFocused = document.activeElement;
+  const img = document.getElementById('detailImage');
+  img.src = item.image;
+  img.alt = `${item.title} 대표 사진`;
   document.getElementById('detailTitle').innerText = item.title;
   document.getElementById('detailDesc').innerText = item.desc;
   document.getElementById('detailTime').innerText = item.duration;
@@ -573,12 +620,17 @@ function openDetail(index){
   document.getElementById('detailBadges').innerHTML = item.badges.map(tag => `<span class="badge">${tag}</span>`).join('');
   document.getElementById('detailRoute').innerHTML = item.route.map(stop => `<li>${stop}</li>`).join('');
   detailModal.classList.add('open');
+  detailModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  closeDetailBtn.focus();
 }
 
 function closeDetail(){
+  if (!detailModal.classList.contains('open')) return;
   detailModal.classList.remove('open');
+  detailModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  if (lastFocused) lastFocused.focus();
 }
 
 seasonTabs.addEventListener('click', (e) => {
@@ -600,14 +652,31 @@ detailModal.addEventListener('click', (e) => {
   if(e.target === detailModal) closeDetail();
 });
 
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeDetail(); closeMenu(); }
+});
+
 document.querySelectorAll('.faq-q').forEach(q => {
+  const item = q.parentElement;
+  q.setAttribute('aria-expanded', item.classList.contains('active'));
   q.addEventListener('click', () => {
-    q.parentElement.classList.toggle('active');
+    const open = item.classList.toggle('active');
+    q.setAttribute('aria-expanded', open);
   });
 });
 
+function closeMenu(){
+  navMenu.classList.remove('open');
+  mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  mobileMenuBtn.setAttribute('aria-label', '메뉴 열기');
+}
 mobileMenuBtn.addEventListener('click', () => {
-  navMenu.classList.toggle('open');
+  const open = navMenu.classList.toggle('open');
+  mobileMenuBtn.setAttribute('aria-expanded', open);
+  mobileMenuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+});
+navMenu.addEventListener('click', (e) => {
+  if (e.target.closest('a')) closeMenu();
 });
 
 renderTabs();
