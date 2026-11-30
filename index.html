@@ -513,7 +513,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <div class="compare-copy">
         <p class="label">렌터카와 비교</p>
         <h2>렌터카 빌릴 돈이면,<br>하루가 통째로 편해져요.</h2>
-        <p>4월에 소형 렌터카를 빌려 동부 코스와 같은 길을 하루 돈다고 치고, 1명이 내는 돈을 계산해 봤어요. 혼자 여행이라면 차이가 훨씬 커집니다.</p>
+        <p>4월에 중형 승용차를 빌려 동부 코스와 같은 길을 하루 돈다고 치고, 1명이 내는 돈을 계산해 봤어요. 혼자 여행이라면 차이가 훨씬 커집니다.</p>
         <p class="after">숫자에 안 들어간 것도 있어요. 운전하느라 못 보는 바다, 주차 자리 찾느라 버리는 20분, 다음 장소 검색하던 시간 같은 것들이요.</p>
       </div>
       <div class="receipts-wrap">
@@ -526,9 +526,9 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <h3>렌터카로 하루</h3>
           <p class="sub" id="rentSub">2명이 빌려서 나눠 낼 때 · 1인 기준</p>
           <ul id="rentList">
-            <li><span>소형차 대여 (1일)</span><i></i><b>25,000원</b></li>
-            <li><span>완전자차 보험</span><i></i><b>10,000원</b></li>
-            <li><span>기름값 (약 130km)</span><i></i><b>9,000원</b></li>
+            <li><span>중형차 대여 (1일)</span><i></i><b>40,000원</b></li>
+            <li><span>완전자차 보험</span><i></i><b>13,000원</b></li>
+            <li><span>기름값 (약 130km)</span><i></i><b>11,000원</b></li>
             <li><span>주차비</span><i></i><b>1,000원</b></li>
             <li><span>유채꽃밭 입장료</span><i></i><b>1,000원</b></li>
           </ul>
@@ -536,7 +536,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
             <li><span>운전 · 길 찾기</span><i></i><b>직접</b></li>
             <li><span>관광지 해설 · 사진</span><i></i><b>없음</b></li>
           </ul>
-          <div class="total"><span>합계</span><b id="rentTotal">약 46,000원</b></div>
+          <div class="total"><span>합계</span><b id="rentTotal">약 66,000원</b></div>
         </div>
         <div class="receipt ours">
           <h3>부릉제주로 하루</h3>
@@ -558,7 +558,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       </div>
     </div>
     <div class="wrap">
-      <p class="compare-foot">대략적인 계산이에요. 4월 소형차 1일 대여 약 5만 원, 완전자차 보험 약 2만 원, 기름값은 동부 일주 약 130km를 리터당 12km·1,700원으로 잡았어요. 렌터카 요금은 날짜와 업체에 따라 2배 넘게 차이 날 수 있고, 유채꽃밭 입장료는 농장마다 1,000~3,000원으로 달라요.</p>
+      <p class="compare-foot">대략적인 계산이에요. 4월 중형 승용차(쏘나타·K5급) 1일 대여 약 8만 원, 완전자차 보험 약 2만 5천 원, 기름값은 동부 일주 약 130km를 리터당 10.5km·1,700원으로 잡았어요. 렌터카 요금은 날짜와 업체에 따라 2배 넘게 차이 날 수 있고, 유채꽃밭 입장료는 농장마다 1,000~3,000원으로 달라요.</p>
     </div>
   </section>
 
@@ -836,6 +836,171 @@ const COURSES = [
     image: 'images/course-oreum.webp',
     desc: '가벼운 오름 산책과 브런치, 카페를 묶어 무리하지 않게 다니는 하루.',
     stops: [['', '제주시 출발'], ['', '오름 산책'], ['', '브런치'], ['', '카페'], ['', '해안 산책'], ['', '제주시 도착']]
+  },
+
+  /* ---------- ★ 아래 여름·가을·겨울 코스는 기능 점검용 예시예요 (sample: true) ----------
+     실제로 운영할 코스로 바꾸고, 확정되면 sample 줄을 지우세요. 사진도 실제 사진으로 교체가 필요해요. */
+
+  /* 여름 */
+  {
+    season: 'summer', sample: true,
+    title: '동부 수국 & 에메랄드 바다 투어',
+    area: '제주 동부', tag: '사진·인생샷', start: '제주시',
+    who: ['solo', 'friends', 'family'],
+    price: 39000, time: '약 8시간',
+    image: 'images/season-summer.webp',
+    desc: '6월 종달리 수국길에서 시작해 세화, 김녕, 함덕까지. 수국과 바다색이 가장 진한 계절의 동쪽 하루.',
+    stops: [
+      ['09:00', '제주시 출발'],
+      ['10:00 – 11:00', '종달리 수국길'],
+      ['11:30 – 12:30', '세화해변 산책, 자유 점심'],
+      ['13:30 – 14:30', '김녕 성세기해변'],
+      ['15:00 – 16:00', '함덕해수욕장 · 서우봉 카페'],
+      ['', '제주시 도착']
+    ]
+  },
+  {
+    season: 'summer', sample: true,
+    title: '남쪽 계곡 & 폭포 피서 투어',
+    area: '서귀포', tag: '오름·자연', start: '서귀포시',
+    who: ['friends', 'family'],
+    price: 42000, time: '약 7시간',
+    image: 'images/course-oreum.webp',
+    desc: '한여름에도 서늘한 돈내코 계곡과 쇠소깍, 바다로 바로 떨어지는 정방폭포까지. 서귀포 출발 피서 코스.',
+    stops: [
+      ['09:00', '서귀포시 출발 (월드컵경기장)'],
+      ['09:30 – 10:30', '돈내코 원앙폭포 계곡'],
+      ['11:00 – 12:00', '쇠소깍'],
+      ['12:00 – 13:00', '자유 점심'],
+      ['13:30 – 14:30', '정방폭포'],
+      ['15:00 – 16:00', '외돌개 산책로'],
+      ['', '서귀포시 도착']
+    ]
+  },
+  {
+    season: 'summer', sample: true,
+    title: '서쪽 바다 & 노을 오후 투어',
+    area: '제주 서부', tag: '바다·힐링', start: '제주시',
+    who: ['solo', 'friends'],
+    price: 39000, time: '약 7시간 (오후 출발)',
+    image: 'images/season-summer.webp',
+    desc: '더운 낮을 피해 오후 1시에 출발해요. 한담 해안길과 협재를 지나 신창 풍차해안에서 여름 노을로 마무리.',
+    stops: [
+      ['13:00', '제주시 출발'],
+      ['13:40 – 14:40', '한담해안산책로 · 곽지해변'],
+      ['15:20 – 16:40', '협재해변'],
+      ['17:00 – 18:00', '저녁 자유 식사'],
+      ['18:30 – 19:40', '신창 풍차해안 노을'],
+      ['', '제주시 도착 (20:30 무렵)']
+    ]
+  },
+
+  /* 가을 */
+  {
+    season: 'autumn', sample: true,
+    title: '서쪽 억새 오름 투어',
+    area: '제주 서부', tag: '오름·자연', start: '제주시',
+    who: ['solo', 'friends', 'family'],
+    price: 39000, time: '약 7시간',
+    image: 'images/season-autumn.webp',
+    desc: '은빛 억새가 능선을 덮는 새별오름에 오르고, 이시돌목장과 녹차밭을 지나는 가을 서쪽 코스.',
+    stops: [
+      ['09:00', '제주시 출발'],
+      ['10:00 – 11:30', '새별오름 억새 능선'],
+      ['12:00 – 13:00', '자유 점심'],
+      ['13:30 – 14:30', '성 이시돌목장 · 테쉬폰'],
+      ['15:00 – 16:00', '오설록 티뮤지엄 녹차밭'],
+      ['', '제주시 도착']
+    ]
+  },
+  {
+    season: 'autumn', sample: true,
+    title: '동부 억새 & 바다 사진 투어',
+    area: '제주 동부', tag: '사진·인생샷', start: '제주시',
+    who: ['solo', 'friends'],
+    price: 42000, time: '약 8시간',
+    image: 'images/course-oreum.webp',
+    desc: '산굼부리 분화구의 억새, 따라비오름의 부드러운 능선, 섭지코지 바다까지 사진이 끊이지 않는 하루.',
+    stops: [
+      ['09:00', '제주시 출발'],
+      ['09:50 – 10:50', '산굼부리 억새'],
+      ['11:20 – 12:30', '따라비오름'],
+      ['12:40 – 13:40', '자유 점심 (표선)'],
+      ['14:30 – 15:30', '섭지코지'],
+      ['15:50 – 16:40', '광치기해변'],
+      ['', '제주시 도착']
+    ]
+  },
+  {
+    season: 'autumn', sample: true,
+    title: '감귤 따기 & 남쪽 바다 투어',
+    area: '서귀포', tag: '바다·힐링', start: '서귀포시',
+    who: ['family', 'friends'],
+    price: 36000, time: '약 6시간',
+    image: 'images/season-winter.webp',
+    desc: '직접 딴 귤을 한 봉지 들고, 천지연폭포와 새연교를 천천히 걷는 서귀포 가족 코스. 감귤 체험비 포함.',
+    stops: [
+      ['09:30', '서귀포시 출발 (월드컵경기장)'],
+      ['10:00 – 11:30', '감귤농장 귤 따기 체험'],
+      ['12:00 – 13:00', '자유 점심'],
+      ['13:30 – 14:30', '천지연폭포'],
+      ['14:40 – 15:30', '새연교 · 새섬 산책'],
+      ['', '서귀포시 도착']
+    ]
+  },
+
+  /* 겨울 */
+  {
+    season: 'winter', sample: true,
+    title: '동백 & 감귤 겨울 투어',
+    area: '제주 서남부', tag: '사진·인생샷', start: '제주시',
+    who: ['solo', 'friends', 'family'],
+    price: 42000, time: '약 8시간',
+    image: 'images/season-winter.webp',
+    desc: '붉은 동백이 가득한 카멜리아힐과 귤 따기 체험, 따뜻한 녹차 한 잔까지. 겨울 제주에서 가장 색이 고운 코스.',
+    stops: [
+      ['09:00', '제주시 출발'],
+      ['10:20 – 11:40', '카멜리아힐 동백'],
+      ['12:00 – 13:00', '자유 점심'],
+      ['13:30 – 14:40', '감귤농장 귤 따기 체험'],
+      ['15:00 – 16:00', '오설록 티뮤지엄'],
+      ['', '제주시 도착']
+    ]
+  },
+  {
+    season: 'winter', sample: true,
+    title: '1100고지 설경 & 중문 투어',
+    area: '한라산 · 중문', tag: '오름·자연', start: '제주시',
+    who: ['friends', 'family'],
+    price: 45000, time: '약 8시간',
+    image: 'images/course-oreum.webp',
+    desc: '눈 덮인 1100고지 습지를 걷고, 중문 주상절리와 바다로 내려오는 겨울 한정 코스. 폭설로 도로가 통제되면 코스가 바뀔 수 있어요.',
+    stops: [
+      ['09:00', '제주시 출발'],
+      ['10:00 – 11:00', '1100고지 습지 설경'],
+      ['12:00 – 13:00', '자유 점심 (중문)'],
+      ['13:30 – 14:30', '중문 대포 주상절리'],
+      ['15:00 – 16:00', '천제연폭포'],
+      ['', '제주시 도착']
+    ]
+  },
+  {
+    season: 'winter', sample: true,
+    title: '겨울 바다 & 숲길 쉬어가기',
+    area: '제주 동북부', tag: '바다·힐링', start: '제주시',
+    who: ['solo', 'friends', 'family'],
+    price: 36000, time: '약 7시간',
+    image: 'images/season-summer.webp',
+    desc: '겨울 함덕의 맑은 바다, 월정리 창가 카페, 바람이 잦아드는 비자림 숲길. 춥지 않게 쉬엄쉬엄 걷는 하루.',
+    stops: [
+      ['09:30', '제주시 출발'],
+      ['10:00 – 11:00', '함덕해변 · 서우봉 산책'],
+      ['11:30 – 12:30', '월정리 해변 카페'],
+      ['12:30 – 13:30', '자유 점심'],
+      ['14:00 – 15:30', '비자림 숲길'],
+      ['16:00 – 16:40', '세화해변'],
+      ['', '제주시 도착']
+    ]
   }
 ];
 
@@ -916,7 +1081,7 @@ function render(){
       <article class="product" data-i="${c.i}">
         <div class="photo" style="background-image:url('${c.image}')" role="img" aria-label="${c.title} 사진"><span>${c.area}</span></div>
         <div class="body">
-          <small>${c.tag}</small>
+          <small>${c.sample ? '<span class="todo">예시 코스</span> ' : ''}${c.tag}</small>
           <h3>${c.title}</h3>
           <p>${c.desc}</p>
           <div class="meta">${c.time} · ${c.start} 출발 · 입장료 포함</div>
@@ -961,7 +1126,7 @@ function openTour(i){
   $('detailPhoto').style.backgroundImage = `url('${c.image}')`;
   $('detailPhoto').setAttribute('aria-label', `${c.title} 사진`);
   $('detailBody').innerHTML = `
-    <p class="label">${c.area} · ${SEASON_NAME[c.season]}</p>
+    <p class="label">${c.area} · ${SEASON_NAME[c.season]}${c.sample ? ' · <span class="todo">예시 코스</span>' : ''}</p>
     <h2 id="detailTitle">${c.title}</h2>
     <p style="margin:14px 0 0">${c.desc}</p>
     <div class="meta">${c.time} · ${c.start} 출발 · 1명도 예약 가능</div>
@@ -1039,9 +1204,9 @@ $('reset').addEventListener('click', () => {
    shared: true 는 함께 탄 사람끼리 나눠 내는 항목, false 는 1인당 드는 항목
    ================================================================ */
 const RENTAL = [
-  { name: '소형차 대여 (1일)', cost: 50000, shared: true },
-  { name: '완전자차 보험', cost: 20000, shared: true },
-  { name: '기름값 (약 130km)', cost: 18000, shared: true },
+  { name: '중형차 대여 (1일)', cost: 80000, shared: true },
+  { name: '완전자차 보험', cost: 25000, shared: true },
+  { name: '기름값 (약 130km)', cost: 21000, shared: true },
   { name: '주차비', cost: 2000, shared: true },
   { name: '유채꽃밭 입장료', cost: 1000, shared: false }
 ];
