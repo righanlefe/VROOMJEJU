@@ -265,14 +265,27 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 .deals-note{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 26px;font-size:13px;color:var(--muted)}
 .r-eb{margin-top:6px;text-align:right;font-size:13px;color:var(--muted)}
 .r-eb b{color:var(--green)}
-.r-save{margin-top:12px;padding-top:12px;border-top:1px dashed #cfcab9;text-align:center;font-size:16px;font-weight:800;color:var(--green);letter-spacing:-.02em}
-.saving{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:4px}
+.r-save{margin-top:14px;padding-top:16px;border-top:1px dashed #cfcab9;text-align:center;font-size:16px;font-weight:800;color:var(--green);letter-spacing:-.02em}
+.saving{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.saving .circled{display:inline-grid;gap:4px;padding:20px 26px 16px 24px}
+.saving .pencil{top:-18px;left:-14px;width:calc(100% + 34px);height:calc(100% + 36px)}
+@media(max-width:760px){.saving .circled{padding:14px 14px 14px 16px}.saving .pencil{top:-16px;left:-6px;width:calc(100% + 14px);height:calc(100% + 32px)}}
+/* 빨간 색연필 동그라미 */
+.circled{position:relative;isolation:isolate}
+.pencil{position:absolute;top:-12px;left:-18px;width:calc(100% + 36px);height:calc(100% + 24px);pointer-events:none;overflow:visible;z-index:-1}
+.pencil path{fill:none;stroke:#cf3a2b;stroke-width:1.3;stroke-linecap:round;opacity:.85;stroke-dasharray:1;stroke-dashoffset:0;filter:url(#pencilTexture)}
+.pencil .p2{stroke-width:.7;opacity:.45}
+.drawing .pencil path{animation:draw .9s ease-out both}
+.drawing .pencil .p2{animation-delay:.25s}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.r-save .circled{display:inline-block;padding:6px 14px}
+.r-save .pencil{top:-12px;left:-16px;width:calc(100% + 32px);height:calc(100% + 24px)}
 .saving[hidden]{display:none}
 .saving .s-label{font-size:14px;font-weight:600;color:var(--muted)}
 .saving strong{font-size:clamp(40px,5vw,56px);font-weight:850;letter-spacing:-.05em;line-height:1.05;color:var(--green)}
 .saving .s-sub{font-size:15px;color:var(--muted)}
 .saving .s-sub b{color:#b8452f}
-.r-save:empty{display:none}
+.r-save[hidden]{display:none}
 .cmp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
 .cmp-controls label{font-size:14px;font-weight:700}
 .cmp-controls select{height:40px;border:1px solid var(--line);background:#fafbf8;border-radius:5px;padding:0 10px;font-size:15px;max-width:100%;min-width:0}
@@ -356,10 +369,11 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   .modalfoot div{flex:1 1 100%}
   .modalfoot .btn{flex:1}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.r-track{animation:none}.marquee{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.drawing .pencil path{animation:none}.r-track{animation:none}.marquee{overflow-x:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencilTexture" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
 <header class="header">
   <div class="wrap nav">
     <a href="#" class="brand" aria-label="부릉제주 처음으로">
@@ -494,9 +508,12 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <h2>렌터카 빌릴 돈이면,<br>하루가 통째로 편해져요.</h2>
         <p>중형 승용차를 빌려 부릉제주 코스와 똑같은 길을 하루 돈다고 치고, 1명이 내는 돈을 계산해 봤어요. 위에서 계절이나 날짜를 바꾸거나 코스를 눌러 보면, 그 코스의 거리와 입장료로 다시 계산돼요.</p>
         <div class="saving" id="saving" aria-live="polite">
-          <span class="s-label" id="saveLabel">1인당 아끼는 돈</span>
-          <strong id="saveBig"></strong>
-          <span class="s-sub" id="saveSub"></span>
+          <div class="circled">
+            <span class="s-label" id="saveLabel">1인당 아끼는 돈</span>
+            <strong id="saveBig"></strong>
+            <span class="s-sub" id="saveSub"></span>
+            <svg class="pencil" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M118 6 C176 4 197 10 197 48 C197 88 174 95 100 95 C28 95 3 89 3 51 C3 12 28 5 100 4 C136 4 160 6 178 11"/><path class="p2" pathLength="1" d="M126 3 C182 4 199 14 198 53 C197 90 168 97 96 97 C26 97 2 86 2 47 C3 10 34 2 108 2"/></svg>
+          </div>
         </div>
         <p class="after">숫자에 안 들어간 것도 있어요. 운전하느라 못 보는 바다, 주차 자리 찾느라 버리는 20분, 다음 장소 검색하던 시간 같은 것들이요.</p>
       </div>
@@ -534,7 +551,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           </ul>
           <div class="total"><span>합계</span><b id="oursTotal"></b></div>
           <p class="r-eb" id="oursEb"></p>
-          <p class="r-save" id="oursSave"></p>
+          <p class="r-save" id="oursSaveWrap"><span class="circled"><span id="oursSave"></span><svg class="pencil" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M118 6 C176 4 197 10 197 48 C197 88 174 95 100 95 C28 95 3 89 3 51 C3 12 28 5 100 4 C136 4 160 6 178 11"/><path class="p2" pathLength="1" d="M126 3 C182 4 199 14 198 53 C197 90 168 97 96 97 C26 97 2 86 2 47 C3 10 34 2 108 2"/></svg></span></p>
           <p class="r-foot">식사 · 음료 · 개인 경비는 별도</p>
         </div>
       </div>
@@ -1240,20 +1257,37 @@ function renderCompare(){
   $('oursAdm').textContent = adm.length ? (adm.length > 1 ? `입장료·체험비 ${adm.length}곳` : feeName(adm[0][0])) : '관광지 입장료';
   $('oursTotal').innerHTML = eb ? `<s style="font-size:14px;font-weight:500;color:var(--muted);margin-right:6px">${money(c.price)}</s>${money(ours)}` : money(c.price);
   $('oursEb').innerHTML = eb ? '<b>얼리버드 10% 할인</b> 적용' : `한 달 전에 예약하면 <b>${money(ebPrice(c.price))}</b>`;
-  const save = total - ours;
+  // 아끼는 금액과 할인율은 얼리버드(10%) 가격 기준
+  const ebOurs = ebPrice(c.price);
+  const save = total - ebOurs;
   const saveR = roundK(save);
   const pct = Math.round(save / total * 100);
-  $('oursSave').textContent = save > 0 ? `렌터카보다 약 ${money(saveR)} 아껴요` : '';
+  $('oursSave').textContent = `렌터카보다 약 ${money(saveR)} 아껴요`;
+  $('oursSaveWrap').hidden = save <= 0;
   $('saving').hidden = save <= 0;
   $('saveLabel').textContent = n > 1 ? '둘이 갈 때, 1인당 아끼는 돈' : '혼자 갈 때 아끼는 돈';
   $('saveBig').textContent = `약 ${money(saveR)}`;
-  $('saveSub').innerHTML = `${c.title} 기준 · 렌터카보다 <b>${pct}% 저렴</b>해요`;
+  $('saveSub').innerHTML = `${c.title} 얼리버드 기준 · 렌터카보다 <b>${pct}% 저렴</b>해요`;
   $('stamp').innerHTML = save > 0 ? `<small>렌터카 대비</small><b>${pct}%</b><span>OFF</span>` : '입장료<br>포함';
 
-  $('cmpFoot').textContent = `대략적인 계산이에요. ${SEASON_NAME[c.season]} 중형 승용차(쏘나타·K5급) 1일 대여 약 ${car / 10000}만 원, 완전자차 보험 약 2만 5천 원, 기름값은 코스 거리 약 ${c.km}km를 리터당 ${KM_PER_L}km·${FUEL_PRICE.toLocaleString('ko-KR')}원으로, 주차비는 관광지와 식당을 오가며 하루 약 5천 원으로 잡았어요. 입장료는 성인 기준이고, 렌터카 요금은 날짜와 업체에 따라 2배 넘게 차이 날 수 있어요.`
+  $('cmpFoot').textContent = `대략적인 계산이에요. ${SEASON_NAME[c.season]} 중형 승용차(쏘나타·K5급) 1일 대여 약 ${car / 10000}만 원, 완전자차 보험 약 2만 5천 원, 기름값은 코스 거리 약 ${c.km}km를 리터당 ${KM_PER_L}km·${FUEL_PRICE.toLocaleString('ko-KR')}원으로, 주차비는 관광지와 식당을 오가며 하루 약 5천 원으로 잡았어요. 입장료는 성인 기준이고, 렌터카 요금은 날짜와 업체에 따라 2배 넘게 차이 날 수 있어요. 아끼는 금액과 할인율(OFF)은 부릉제주 얼리버드 가격(10% 할인) 기준이에요.`
     + (adm.some(a => a[0].includes('체험')) ? ' 감귤 체험비는 농장마다 달라요.' : '');
   document.querySelectorAll('[data-split]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.split) === n));
+  if (cmpSeen) redraw();
 }
+
+/* 비교 섹션이 화면에 보이면 색연필 동그라미를 그려요. 금액이 바뀌면 다시 그려요. */
+let cmpSeen = false;
+function redraw(){
+  const el = $('compare');
+  el.classList.remove('drawing'); void el.offsetWidth; el.classList.add('drawing');
+}
+if ('IntersectionObserver' in window){
+  const cmpIO = new IntersectionObserver(es => {
+    if (es.some(e => e.isIntersecting)){ cmpSeen = true; redraw(); cmpIO.disconnect(); }
+  }, { threshold: 0.6 });
+  cmpIO.observe($('saving'));
+} else { cmpSeen = true; }
 $('cmpCourse').addEventListener('change', e => { state.cmp = Number(e.target.value); renderCompare(); });
 document.querySelectorAll('[data-split]').forEach(b => b.addEventListener('click', () => { state.people = Number(b.dataset.split); renderCompare(); }));
 
