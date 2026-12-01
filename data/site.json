@@ -20,7 +20,14 @@
     "price": "1인 36,000원부터",
     "priceNote": "관광지 입장료 포함",
     "priceSub": "한 달 전에 예약하면 10% 할인돼요",
-    "image": "images/hero-spring.webp"
+    "image": "images/hero-spring.webp",
+    "seasonal": {
+      "auto": true,
+      "spring": "",
+      "summer": "",
+      "autumn": "",
+      "winter": ""
+    }
   },
   "seasons": {
     "spring": {

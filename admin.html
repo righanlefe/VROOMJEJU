@@ -358,14 +358,15 @@ const field = (path, label, { type = 'text', hint = '', full = false, options = 
   return `<div class="f${full ? ' full' : ''}"><label for="${id}">${label}</label>${input}${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
 };
 const checkbox = (path, label) => `<label class="check"><input type="checkbox" data-path="${path}"${getPath(path) ? ' checked' : ''}> ${label}</label>`;
-const imageField = (path, label, maxW = 1600) => {
+const imageField = (path, label, maxW = 1600, clearable = false) => {
   const v = getPath(path) || '';
   return `<div class="f full"><label>${label}</label>
     <div class="img-field">
       <div class="thumb" style="background-image:url('${esc(imgSrc(v))}')"></div>
       <div>
-        <label class="btn alt sm" style="display:inline-flex;margin:0">사진 바꾸기<input type="file" accept="image/*" data-img="${path}" data-maxw="${maxW}" hidden></label>
-        <p class="path">${pending[v] ? '<span class="pending">저장하면 올라가요 · </span>' : ''}${esc(v || '사진 없음')}</p>
+        <label class="btn alt sm" style="display:inline-flex;margin:0">사진 ${v ? '바꾸기' : '올리기'}<input type="file" accept="image/*" data-img="${path}" data-maxw="${maxW}" hidden></label>
+        ${clearable && v ? `<button class="btn ghost sm" type="button" data-clearimg="${path}">사진 빼기</button>` : ''}
+        <p class="path">${pending[v] ? '<span class="pending">저장하면 올라가요 · </span>' : ''}${esc(v || (clearable ? '사진 없음 · 기본 메인 사진을 써요' : '사진 없음'))}</p>
       </div>
     </div></div>`;
 };
@@ -445,7 +446,11 @@ const RENDER = {
   hero: () => `
     <h2>메인 화면</h2><p class="desc">홈페이지를 열면 가장 먼저 보이는 큰 사진과 문구예요.</p>
     <div class="grid">
-      ${imageField('hero.image', '메인 사진 (가로 사진 권장)', 1920)}
+      ${imageField('hero.image', '기본 메인 사진 (가로 사진 권장)', 1920)}
+      <div class="f full" style="margin-top:6px"><h3 style="font-size:17px;margin-bottom:4px">계절별 메인 사진</h3>
+        <p class="hint" style="font-size:13px;margin:0 0 8px">켜 두면 오늘 날짜에 맞는 계절 사진이 자동으로 나와요. 사진이 없는 계절은 위의 기본 사진을 써요. 가로 1920px 이상 사진을 권장해요.</p>
+        ${checkbox('hero.seasonal.auto', '계절에 따라 메인 사진 자동으로 바꾸기')}</div>
+      ${Object.entries(SEASONS).map(([k, n]) => imageField(`hero.seasonal.${k}`, `${n} (${{ spring: '3–5월', summer: '6–8월', autumn: '9–11월', winter: '12–2월' }[k]})`, 1920, true)).join('')}
       ${field('hero.kicker', '작은 제목', { full: true })}
       ${field('hero.title', '큰 제목', { full: true, rows: 2, hint: '줄을 바꾸면 홈페이지에서도 줄이 바뀌어요.' })}
       ${field('hero.text', '소개 문장', { full: true, rows: 3 })}
@@ -605,6 +610,7 @@ document.addEventListener('click', e => {
   const i = Number(t.dataset.i);
   let changed = false, openKey = null;
   if (t.dataset.cf){ courseFilter = t.dataset.cf; showTab('courses'); return; }
+  if (t.dataset.clearimg){ setPath(t.dataset.clearimg, ''); setDirty(); showTab(curTab); return; }
   if (t.dataset.c){
     const A = DATA.courses;
     if (t.dataset.c === 'up') changed = move(A, i, -1), openKey = 'c' + (i - 1);
