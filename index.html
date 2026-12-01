@@ -70,9 +70,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--green)}
-.brand img{width:44px;height:44px}
-.brand b{font-size:22px;font-weight:900;letter-spacing:-.08em;line-height:1}
-.brand small{display:block;font-size:9px;letter-spacing:.14em;margin-top:5px;font-weight:700}
+.brand img.brand-logo{width:auto;height:40px;display:block}
 .links{display:flex;gap:28px;font-size:15px;font-weight:600}
 .links a:hover{color:var(--green)}
 .nav-actions{display:flex;gap:8px}
@@ -372,7 +370,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   .wrap{width:calc(100% - 32px)}
   .links,.nav-actions .alt{display:none}
   .nav{height:62px}
-  .brand img{width:38px;height:38px}
+  .brand img.brand-logo{height:34px}
   .hero{min-height:520px}
   .hero .wrap{padding:64px 0 96px}
   .hero p{font-size:16px}
@@ -421,8 +419,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 <header class="header">
   <div class="wrap nav">
     <a href="#" class="brand" aria-label="부릉제주 처음으로">
-      <picture><source srcset="images/logo.webp" type="image/webp"><img src="images/logo.png" alt="" width="44" height="44"></picture>
-      <span><b>부릉제주</b><small>VROOM JEJU</small></span>
+      <picture><source srcset="images/logo-full.webp" type="image/webp"><img class="brand-logo" src="images/logo-full.png" alt="부릉제주 VROOM JEJU" width="123" height="40"></picture>
     </a>
     <nav class="links" aria-label="주요 메뉴">
       <a href="#tours">투어 코스</a>
