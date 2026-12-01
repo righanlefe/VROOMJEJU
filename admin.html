@@ -86,6 +86,7 @@ h1,h2,h3,p{margin:0}
 .help ol{margin:10px 0 0;padding-left:20px}
 .help li{margin:4px 0}
 .err{color:var(--red);font-size:14px;margin-top:10px}
+.linkbtn{border:0;background:none;padding:0;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* 알림 */
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;z-index:50;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
@@ -116,29 +117,48 @@ h1,h2,h3,p{margin:0}
   </div>
 </header>
 
-<!-- 1. GitHub 연결 -->
-<section class="connect" id="connectView">
+<!-- 1-1. 비밀번호 로그인 -->
+<section class="connect" id="loginView" hidden>
   <div class="panel">
-    <h2>GitHub에 연결하기</h2>
-    <p class="desc" style="margin:6px 0 20px;color:var(--muted)">관리자 페이지에서 저장한 내용은 GitHub 저장소의 <code>data/site.json</code>과 사진 폴더에 바로 저장되고, 1~2분 뒤 홈페이지에 반영돼요.</p>
+    <h2>관리자 로그인</h2>
+    <p class="desc" style="margin:6px 0 20px;color:var(--muted)">관리자 비밀번호를 입력해 주세요.</p>
+    <form id="loginForm" class="grid">
+      <div class="f full"><label for="lPw">비밀번호</label><input id="lPw" type="password" autocomplete="current-password" required></div>
+      <label class="check full"><input type="checkbox" id="lRemember"> 이 기기에서 로그인 유지 (개인 기기에서만)</label>
+      <div class="full"><button class="btn" type="submit" id="loginBtn">들어가기</button></div>
+    </form>
+    <p class="err" id="loginErr" hidden></p>
+    <p style="margin-top:20px;font-size:14px"><button type="button" class="linkbtn" id="toSetup">비밀번호를 잊었어요 / 다시 설정할래요</button></p>
+  </div>
+</section>
+
+<!-- 1-2. 처음 설정: 토큰 + 비밀번호 -->
+<section class="connect" id="connectView" hidden>
+  <div class="panel">
+    <h2 id="setupTitle">처음 설정 · 비밀번호 만들기</h2>
+    <p class="desc" style="margin:6px 0 20px;color:var(--muted)">GitHub 토큰을 한 번만 넣고 관리자 비밀번호를 정해요. 다음부터는 <b>비밀번호만</b> 입력하면 들어올 수 있어요.</p>
     <form id="connectForm" class="grid">
       <div class="f"><label for="cRepo">저장소</label><input id="cRepo" value="righanlefe/VROOMJEJU" required></div>
       <div class="f"><label for="cBranch">브랜치</label><input id="cBranch" value="main" required></div>
-      <div class="f full"><label for="cToken">GitHub 토큰</label><input id="cToken" type="password" autocomplete="off" placeholder="github_pat_로 시작하는 토큰" required><p class="hint">토큰은 이 브라우저에만 저장되고 다른 곳으로 보내지지 않아요.</p></div>
-      <label class="check full"><input type="checkbox" id="cRemember" checked> 이 기기에서 연결 상태 기억하기</label>
-      <div class="full"><button class="btn" type="submit" id="connectBtn">연결하기</button></div>
+      <div class="f full"><label for="cToken">GitHub 토큰</label><input id="cToken" type="password" autocomplete="off" placeholder="github_pat_로 시작하는 토큰" required></div>
+      <div class="f"><label for="cPw">새 관리자 비밀번호</label><input id="cPw" type="password" autocomplete="new-password" minlength="10" required></div>
+      <div class="f"><label for="cPw2">비밀번호 한 번 더</label><input id="cPw2" type="password" autocomplete="new-password" minlength="10" required></div>
+      <p class="hint full" style="margin:-6px 0 0;font-size:12px;color:var(--muted)">10자 이상, 서로 관계없는 단어 3~4개를 이어 붙인 <b>긴 비밀번호</b>가 안전해요. 생일·전화번호·"vroomjeju" 같은 쉬운 말은 피해 주세요.</p>
+      <div class="full"><button class="btn" type="submit" id="connectBtn">설정 완료</button></div>
     </form>
     <p class="err" id="connectErr" hidden></p>
+    <p style="margin-top:16px;font-size:14px" id="backToLoginWrap" hidden><button type="button" class="linkbtn" id="toLogin">← 비밀번호로 로그인하기</button></p>
     <details class="help">
-      <summary>토큰은 어떻게 만드나요? (처음 한 번만)</summary>
+      <summary>GitHub 토큰은 어떻게 만드나요?</summary>
       <ol>
         <li>GitHub에 로그인한 뒤 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">새 토큰 만들기(Fine-grained token)</a> 페이지를 열어요.</li>
         <li><b>Token name</b>: "부릉제주 관리자", <b>Expiration</b>: 원하는 기간(예: 1년)</li>
-        <li><b>Repository access</b>: <b>Only select repositories</b> → <b>VROOMJEJU</b>만 선택</li>
-        <li><b>Permissions → Repository permissions → Contents</b>: <b>Read and write</b></li>
-        <li>맨 아래 <b>Generate token</b>을 누르고, 나온 토큰을 복사해 위 칸에 붙여 넣어요.</li>
+        <li><b>Resource owner</b>가 본인 계정인지 확인해요.</li>
+        <li><b>Repository access</b>: <b>Only select repositories</b> → <b>VROOMJEJU</b> 선택<br><small>저장소를 먼저 골라야 아래 권한 메뉴가 나와요.</small></li>
+        <li><b>Permissions</b> → <b>+ Add permissions</b> → <b>Contents</b> 체크 → 옆의 접근 수준을 <b>Read and write</b>로 바꿔요. (Metadata: Read-only는 자동으로 들어가요.)</li>
+        <li>맨 아래 <b>Generate token</b>을 누르고, 나온 토큰(github_pat_…)을 복사해 붙여 넣어요. 이 화면을 벗어나면 다시 볼 수 없어요.</li>
       </ol>
-      <p style="margin-top:8px">토큰은 비밀번호와 같아요. 다른 사람에게 보내지 말고, 공용 컴퓨터에서는 "기억하기"를 끄세요.</p>
+      <p style="margin-top:8px">토큰은 새 비밀번호로 암호화해서 저장소에 보관돼요. 원래 토큰은 다른 사람에게 보내지 마세요.</p>
     </details>
   </div>
 </section>
@@ -214,28 +234,94 @@ async function putFile(path, base64, message, sha){
   return gh(`/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: base64, branch: conn.branch, ...(sha ? { sha } : {}) }) });
 }
 
+/* ---------- 비밀번호 잠금 ----------
+   GitHub 토큰을 관리자 비밀번호로 암호화(AES-GCM, PBKDF2 60만 회)해서 data/admin-key.json 에 보관해요.
+   비밀번호를 아는 사람만 브라우저에서 토큰을 풀어 쓸 수 있어요. */
+const KEY_PATH = 'data/admin-key.json';
+const ITER = 600000;
+const bytesToB64 = u8 => { let bin = ''; u8.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
+const b64ToBytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+async function deriveKey(pw, salt, iter){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function lockConn(c, pw){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(pw, salt, ITER);
+  const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(c))));
+  return { v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: bytesToB64(salt), iv: bytesToB64(iv), data: bytesToB64(data), updated: new Date().toISOString() };
+}
+async function unlockConn(box, pw){
+  const key = await deriveKey(pw, b64ToBytes(box.salt), box.iter);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(box.iv) }, key, b64ToBytes(box.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+async function fetchKeyBox(){
+  try { const r = await fetch(`${KEY_PATH}?v=${Date.now()}`, { cache: 'no-store' }); if (r.ok) return await r.json(); } catch (e) {}
+  return null;
+}
+async function saveKeyBox(pw){
+  const box = await lockConn(conn, pw);
+  let sha;
+  try { sha = (await gh(`/contents/${KEY_PATH}?ref=${encodeURIComponent(conn.branch)}`)).sha; } catch (e){ if (e.status !== 404) throw e; }
+  await putFile(KEY_PATH, b64(JSON.stringify(box, null, 2) + '\n'), '관리자: 비밀번호 설정', sha);
+}
+
+function showView(v){
+  ['loginView', 'connectView', 'editView'].forEach(id => { $(id).hidden = id !== v; });
+  $('previewBtn').disabled = v !== 'editView';
+}
+
 /* ---------- 연결 ---------- */
 async function connect(c, remember){
   conn = c;
-  $('connectBtn').disabled = true; $('connectErr').hidden = true;
-  try {
-    DATA = await loadData();
-    pending = {};
-    if (remember) LS.set('vroom-admin', JSON.stringify(c)); else LS.del('vroom-admin');
-    $('connectView').hidden = true; $('editView').hidden = false; $('previewBtn').disabled = false;
-    buildTabs(); showTab(LS.get('vroom-admin-tab') || 'site');
-    setDirty(false);
-  } catch (e){
-    $('connectErr').textContent = e.message; $('connectErr').hidden = false;
-    $('connectView').hidden = false; $('editView').hidden = true;
-  } finally { $('connectBtn').disabled = false; }
+  DATA = await loadData();          // 실패하면 오류를 그대로 넘겨요
+  pending = {};
+  if (remember) LS.set('vroom-admin', JSON.stringify(c)); else LS.del('vroom-admin');
+  showView('editView');
+  buildTabs(); showTab(LS.get('vroom-admin-tab') || 'site');
+  setDirty(false);
 }
-$('connectForm').addEventListener('submit', e => {
+const showErr = (id, msg) => { $(id).textContent = msg; $(id).hidden = !msg; };
+
+/* 비밀번호로 로그인 */
+let keyBox = null;
+$('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const [owner, repo] = $('cRepo').value.trim().split('/');
-  if (!owner || !repo){ $('connectErr').textContent = '저장소는 "아이디/저장소이름" 형식으로 적어 주세요.'; $('connectErr').hidden = false; return; }
-  connect({ owner, repo, branch: $('cBranch').value.trim() || 'main', token: $('cToken').value.trim() }, $('cRemember').checked);
+  showErr('loginErr', ''); $('loginBtn').disabled = true; $('loginBtn').textContent = '확인하는 중…';
+  try {
+    let c;
+    try { c = await unlockConn(keyBox, $('lPw').value); }
+    catch (err){ throw new Error('비밀번호가 맞지 않아요.'); }
+    await connect(c, $('lRemember').checked);
+    $('lPw').value = '';
+  } catch (err){
+    showErr('loginErr', err.status === 401 ? 'GitHub 토큰이 만료됐어요. 아래 "다시 설정"에서 새 토큰으로 설정해 주세요.' : err.message);
+  } finally { $('loginBtn').disabled = false; $('loginBtn').textContent = '들어가기'; }
 });
+
+/* 처음 설정 / 다시 설정: 토큰 확인 → 비밀번호로 잠가서 저장 */
+$('connectForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  showErr('connectErr', '');
+  const [owner, repo] = $('cRepo').value.trim().split('/');
+  if (!owner || !repo) return showErr('connectErr', '저장소는 "아이디/저장소이름" 형식으로 적어 주세요.');
+  const pw = $('cPw').value;
+  if (pw.length < 10) return showErr('connectErr', '비밀번호는 10자 이상으로 정해 주세요.');
+  if (pw !== $('cPw2').value) return showErr('connectErr', '두 비밀번호가 서로 달라요.');
+  $('connectBtn').disabled = true; $('connectBtn').textContent = '설정하는 중…';
+  try {
+    await connect({ owner, repo, branch: $('cBranch').value.trim() || 'main', token: $('cToken').value.trim() }, false);
+    await saveKeyBox(pw);
+    $('cToken').value = $('cPw').value = $('cPw2').value = '';
+    toast('비밀번호를 설정했어요. 1~2분 뒤부터 비밀번호로 로그인할 수 있어요.');
+  } catch (err){
+    showView('connectView');
+    showErr('connectErr', err.message);
+  } finally { $('connectBtn').disabled = false; $('connectBtn').textContent = '설정 완료'; }
+});
+$('toSetup').addEventListener('click', () => { showView('connectView'); $('backToLoginWrap').hidden = !keyBox; $('setupTitle').textContent = keyBox ? '다시 설정 · 새 토큰과 비밀번호' : '처음 설정 · 비밀번호 만들기'; });
+$('toLogin').addEventListener('click', () => showView('loginView'));
 
 /* ---------- 탭 ---------- */
 const TABS = [
@@ -489,8 +575,18 @@ const RENDER = {
       <button class="btn ghost" type="button" id="reloadBtn">GitHub에서 다시 불러오기</button>
     </div>
     <hr class="sep">
+    <h3 style="font-size:17px;margin-bottom:6px">비밀번호 · 토큰 바꾸기</h3>
+    <p class="desc" style="margin:0 0 14px">새 비밀번호를 저장하면 다음 로그인부터 새 비밀번호를 써야 해요. 토큰이 만료됐다면 새 토큰도 함께 넣어 주세요.</p>
+    <form id="pwForm" class="grid">
+      <div class="f"><label for="pNew">새 비밀번호</label><input id="pNew" type="password" autocomplete="new-password" minlength="10" required></div>
+      <div class="f"><label for="pNew2">새 비밀번호 한 번 더</label><input id="pNew2" type="password" autocomplete="new-password" minlength="10" required></div>
+      <div class="f full"><label for="pToken">새 GitHub 토큰 (바꿀 때만)</label><input id="pToken" type="password" autocomplete="off" placeholder="비워 두면 지금 토큰을 그대로 써요"></div>
+      <div class="full"><button class="btn" type="submit" id="pwBtn">비밀번호 저장</button></div>
+    </form>
+    <p class="err" id="pwErr" hidden></p>
+    <hr class="sep">
     <p class="desc" style="margin:0 0 12px">연결: <b>${esc(conn.owner)}/${esc(conn.repo)}</b> · 브랜치 <b>${esc(conn.branch)}</b></p>
-    <button class="btn danger" type="button" id="logoutBtn">이 기기에서 연결 해제</button>`
+    <button class="btn danger" type="button" id="logoutBtn">로그아웃</button>`
 };
 
 /* 요약 줄 실시간 갱신 */
@@ -540,9 +636,28 @@ document.addEventListener('click', e => {
   }
   if (t.id === 'exportBtn') exportJSON();
   if (t.id === 'reloadBtn' && (!dirty || confirmDel('저장하지 않은 변경이 사라져요. 다시 불러올까요?'))) connect(conn, !!LS.get('vroom-admin'));
-  if (t.id === 'logoutBtn' && (!dirty || confirmDel('저장하지 않은 변경이 사라져요. 연결을 해제할까요?'))){ LS.del('vroom-admin'); dirty = false; location.reload(); }
+  if (t.id === 'logoutBtn' && (!dirty || confirmDel('저장하지 않은 변경이 사라져요. 로그아웃할까요?'))){ LS.del('vroom-admin'); dirty = false; location.reload(); }
 });
 function confirmDel(msg){ try { return window.confirm(msg); } catch (e){ return true; } }
+
+/* 비밀번호 바꾸기 */
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'pwForm') return;
+  e.preventDefault();
+  const pw = $('pNew').value, tok = $('pToken').value.trim();
+  if (pw.length < 10) return showErr('pwErr', '비밀번호는 10자 이상으로 정해 주세요.');
+  if (pw !== $('pNew2').value) return showErr('pwErr', '두 비밀번호가 서로 달라요.');
+  showErr('pwErr', ''); $('pwBtn').disabled = true; $('pwBtn').textContent = '저장하는 중…';
+  const old = conn;
+  try {
+    if (tok){ conn = { ...conn, token: tok }; await gh(''); }   // 새 토큰이 맞는지 먼저 확인
+    await saveKeyBox(pw);
+    if (LS.get('vroom-admin')) LS.set('vroom-admin', JSON.stringify(conn));
+    $('pNew').value = $('pNew2').value = $('pToken').value = '';
+    toast('새 비밀번호를 저장했어요. 1~2분 뒤부터 새 비밀번호로 로그인해요.');
+  } catch (err){ conn = old; showErr('pwErr', err.message); }
+  finally { $('pwBtn').disabled = false; $('pwBtn').textContent = '비밀번호 저장'; }
+});
 
 /* 백업 */
 function exportJSON(){
@@ -594,11 +709,17 @@ $('saveBtn').addEventListener('click', async () => {
   } finally { btn.textContent = '저장하기'; btn.disabled = !dirty; }
 });
 
-/* 시작: 기억해 둔 연결이 있으면 바로 연결 */
-const saved = LS.get('vroom-admin');
-if (saved){
-  try { const c = JSON.parse(saved); $('cRepo').value = `${c.owner}/${c.repo}`; $('cBranch').value = c.branch; $('cToken').value = c.token; connect(c, true); } catch (e){}
-}
+/* 시작: 로그인 유지 중이면 바로 들어가고, 아니면 비밀번호 화면(설정 전이면 처음 설정 화면) */
+(async () => {
+  if (!window.crypto || !crypto.subtle){ showView('connectView'); showErr('connectErr', '이 브라우저에서는 관리자 페이지를 쓸 수 없어요. 최신 크롬·사파리·엣지로 열어 주세요.'); return; }
+  const saved = LS.get('vroom-admin');
+  if (saved){
+    try { await connect(JSON.parse(saved), true); return; } catch (e){ LS.del('vroom-admin'); }
+  }
+  keyBox = await fetchKeyBox();
+  if (keyBox){ showView('loginView'); $('lPw').focus(); }
+  else { showView('connectView'); }
+})();
 }
 </script>
 </body>
